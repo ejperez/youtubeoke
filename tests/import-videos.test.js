@@ -3,7 +3,7 @@ import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import test from "node:test";
-import { VIDEO_DIR_DELIMITER } from "../dist/config.js";
+import { VIDEO_FILENAME_DELIMITER } from "../dist/config.js";
 import VideoFileManager from "../dist/VideoFileManager.js";
 import {
   generateImportedVideoId,
@@ -47,7 +47,7 @@ test("moves MP4 files into downloads with an empty channel name", async () => {
       await fs.readFile(
         path.join(
           downloads,
-          `IMPabcdefghijk${VIDEO_DIR_DELIMITER}`,
+          `IMPabcdefghijk${VIDEO_FILENAME_DELIMITER}`,
           "Song.mp4",
         ),
         "utf8",
@@ -76,11 +76,11 @@ test("retries IDs that collide with existing download entries", async () => {
     await fs.mkdir(
       path.join(
         downloads,
-        `IMPabcdefghijk${VIDEO_DIR_DELIMITER}ExistingChannel`,
+        `IMPabcdefghijk${VIDEO_FILENAME_DELIMITER}ExistingChannel`,
       ),
     );
     await fs.writeFile(
-      path.join(downloads, `IMPmnopqrstuvw${VIDEO_DIR_DELIMITER}`),
+      path.join(downloads, `IMPmnopqrstuvw${VIDEO_FILENAME_DELIMITER}`),
       "existing entry",
     );
     await fs.writeFile(path.join(source, "Song.mp4"), "video content");
@@ -93,7 +93,7 @@ test("retries IDs that collide with existing download entries", async () => {
       await fs.readFile(
         path.join(
           downloads,
-          `IMPABCDEFGHIJK${VIDEO_DIR_DELIMITER}`,
+          `IMPABCDEFGHIJK${VIDEO_FILENAME_DELIMITER}`,
           "Song.mp4",
         ),
         "utf8",

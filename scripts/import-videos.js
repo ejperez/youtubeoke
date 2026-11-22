@@ -12,7 +12,7 @@ import { constants, randomInt } from "node:crypto";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { DOWNLOAD_DIR } from "../dist/config.js";
-import { VIDEO_DIR_DELIMITER } from "../dist/config.js";
+import { VIDEO_FILENAME_DELIMITER } from "../dist/config.js";
 
 const VIDEO_ID_ALPHABET =
   "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
@@ -65,7 +65,7 @@ async function moveIntoUniqueDirectory(
 
     const destinationDirectory = path.join(
       downloadDirectory,
-      `${id}${VIDEO_DIR_DELIMITER}`,
+      `${id}${VIDEO_FILENAME_DELIMITER}`,
     );
 
     try {
@@ -119,7 +119,7 @@ export async function importVideos(
   const reservedIds = new Set(
     existingDirectories
       .filter((entry) => entry.isDirectory())
-      .map((entry) => entry.name.split(VIDEO_DIR_DELIMITER, 1)[0])
+      .map((entry) => entry.name.split(VIDEO_FILENAME_DELIMITER, 1)[0])
       .filter(Boolean),
   );
 

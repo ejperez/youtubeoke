@@ -4,7 +4,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import test from "node:test";
 import { SERVER_URL } from "../dist/config.js";
-import { VIDEO_DIR_DELIMITER } from "../dist/config.js";
+import { VIDEO_FILENAME_DELIMITER } from "../dist/config.js";
 import VideoFileManager from "../dist/VideoFileManager.js";
 
 dotenv.config();
@@ -40,8 +40,6 @@ await videoFileMananger.ready;
 
 test("Can scan downloaded videos", async () => {
   const videos = videoFileMananger.getVideos();
-
-  console.log(videos);
 
   assert.ok(videos && videos.length > 0);
   assert.ok(
@@ -94,8 +92,9 @@ test("Can sort downloaded videos by title and creation date", async () => {
         await fs.stat(
           path.join(
             DOWNLOAD_DIR,
-            `${video.id}${VIDEO_DIR_DELIMITER}${video.channelName}`,
-            `${video.title}.mp4`,
+            [video.title, video.id, video.channelName]
+              .join(VIDEO_FILENAME_DELIMITER)
+              .concat(".mp4"),
           ),
         )
       ).birthtimeMs,
@@ -145,14 +144,15 @@ test("Can get video by ID", async () => {
     .getVideos({ perPage: Number.MAX_SAFE_INTEGER })
     .find(({ id }) => id === testId);
   assert.ok(scannedVideo);
-  const directoryName = `${testId}${VIDEO_DIR_DELIMITER}${scannedVideo.channelName}`;
-  const fileName = `${scannedVideo.title}.mp4`;
+  const fileName = [video.title, video.id, video.channelName]
+    .join(VIDEO_FILENAME_DELIMITER)
+    .concat(".mp4");
   const filePath = new URL(
-    `/static/downloads/${encodeURIComponent(directoryName)}/${encodeURIComponent(fileName)}`,
+    `/static/downloads/${encodeURIComponent(fileName)}`,
     SERVER_URL,
   ).toString();
   const { birthtimeMs: createdAt } = await fs.stat(
-    path.join(DOWNLOAD_DIR, directoryName, fileName),
+    path.join(DOWNLOAD_DIR, fileName),
   );
 
   assert.deepEqual(video, {

@@ -1,5 +1,5 @@
 import { YtDlp } from "ytdlp-nodejs";
-import { VIDEO_DIR_DELIMITER } from "./config.js";
+import { VIDEO_FILENAME_DELIMITER } from "./config.js";
 const ytdlp = new YtDlp();
 class VideoDownloader {
     downloadDirectory;
@@ -10,10 +10,11 @@ class VideoDownloader {
     }
     async download(input) {
         const { id, quality = "720p" } = input;
+        const outputTemplate = `${this.downloadDirectory}/%(title)s${VIDEO_FILENAME_DELIMITER}%(id)s${VIDEO_FILENAME_DELIMITER}%(channel)s`;
         const result = await ytdlp
             .download(`https://youtube.com/watch?v=${id}`)
             .format({ filter: "mergevideo", quality, type: "mp4" })
-            .output(`${this.downloadDirectory}/%(id)s${VIDEO_DIR_DELIMITER}%(channel)s`)
+            .setOutputTemplate(outputTemplate)
             .on("progress", (p) => console.log(`${p.percentage_str}`))
             .run();
         const filePath = result.filePaths[0];

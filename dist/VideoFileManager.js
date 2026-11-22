@@ -1,6 +1,6 @@
 import { readdir, stat } from "node:fs/promises";
 import path from "node:path";
-import { SERVER_URL, VIDEO_DIR_DELIMITER } from "./config.js";
+import { SERVER_URL, VIDEO_FILENAME_DELIMITER } from "./config.js";
 const compareVideoTitles = (a, b) => a.title.localeCompare(b.title, undefined, {
     numeric: true,
     sensitivity: "base",
@@ -53,34 +53,24 @@ class VideoFileManager {
     }
     async scan() {
         this.#videos.clear();
-        const directories = await readdir(this.#videoDirectory, {
+        const files = await readdir(this.#videoDirectory, {
             withFileTypes: true,
         });
-        for (const directory of directories) {
-            if (!directory.isDirectory())
+        for (const file of files) {
+            if (!file.isFile() || path.extname(file.name).toLowerCase() !== ".mp4") {
                 continue;
-            const directoryPath = path.join(this.#videoDirectory, directory.name);
-            const files = await readdir(directoryPath, { withFileTypes: true });
-            for (const file of files) {
-                if (!file.isFile() ||
-                    path.extname(file.name).toLowerCase() !== ".mp4") {
-                    continue;
-                }
-                const filePath = path.resolve(directoryPath, file.name);
-                const videoUrl = new URL(`/static/downloads/${encodeURIComponent(directory.name)}/${encodeURIComponent(file.name)}`, SERVER_URL).toString();
-                if (!directory.name.includes(VIDEO_DIR_DELIMITER)) {
-                    throw new Error(`Invalid directory name: ${filePath}`);
-                }
-                const fileStats = await stat(filePath);
-                const [id = "", channelName = ""] = directory.name.split(VIDEO_DIR_DELIMITER);
-                this.#videos.set(id, {
-                    id,
-                    channelName,
-                    title: path.parse(file.name).name,
-                    filePath: videoUrl,
-                    createdAt: fileStats.birthtimeMs,
-                });
             }
+            const filePath = path.resolve(this.#videoDirectory, file.name);
+            const videoUrl = new URL(`/static/downloads/${encodeURIComponent(file.name)}`, SERVER_URL).toString();
+            const fileStats = await stat(filePath);
+            const [title = "", id = "", channelName = ""] = file.name.split(VIDEO_FILENAME_DELIMITER);
+            this.#videos.set(id, {
+                id,
+                channelName: channelName.replace(".mp4", ""),
+                title,
+                filePath: videoUrl,
+                createdAt: fileStats.birthtimeMs,
+            });
         }
     }
 }
