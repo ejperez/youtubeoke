@@ -7,9 +7,20 @@ import PlayerError from "./PlayerError";
 import { useState } from "react";
 
 export default function Player() {
-  const [roomId] = useState(() =>
-    String(Math.floor(10_000_000 + Math.random() * 90_000_000)),
-  );
+  const [roomId] = useState(() => {
+    const storedRoomId = localStorage.getItem("room_id");
+
+    if (storedRoomId) {
+      return storedRoomId;
+    }
+
+    const newRoomId = String(
+      Math.floor(10_000_000 + Math.random() * 90_000_000),
+    );
+    localStorage.setItem("room_id", newRoomId);
+
+    return newRoomId;
+  });
   const {
     currentVideo,
     queue,
