@@ -28,7 +28,7 @@ export default function PlayerHome({ playerID, remoteLink }) {
       </div>
 
       <video
-        className="fixed top-0 left-0 w-full h-full opacity-80 hidden md:block"
+        className="fixed top-0 left-0 w-full h-full hidden md:block"
         autoPlay
         loop
         muted
