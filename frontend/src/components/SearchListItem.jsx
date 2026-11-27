@@ -2,7 +2,7 @@ import MarqueeTitle from "./MarqueeTitle";
 
 export default function SearchListItem({ item, OptionsElement }) {
   return (
-    <li className="flex gap-2 relative rounded-2xl backdrop-blur-xs w-full p-2">
+    <li className="flex gap-2 relative rounded-2xl bg-black/60 w-full p-2">
       <div className="relative w-1/4 shrink-0">
         <img
           src={item.image}

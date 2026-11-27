@@ -84,7 +84,7 @@ function SearchListingItemNoDownloadOptions({ video }) {
     <div className="flex justify-end items-center grow">
       {isClicked ? (
         <div className="flex items-center justify-center size-12">
-          <MdOutlinePlaylistAddCheck size={34} color="green" />
+          <MdOutlinePlaylistAddCheck size={32} color="green" />
         </div>
       ) : (
         <button
@@ -175,7 +175,7 @@ export default function RemoteSearch({ isActive }) {
 
             {hasNextPage && !isLoadingMore && (
               <button
-                className="w-full p-2 bg-white/30 my-2 rounded-2xl"
+                className="w-full p-2 bg-black/60 my-2 rounded-2xl"
                 type="button"
                 onClick={loadMoreHandler}
                 disabled={isLoadingMore}

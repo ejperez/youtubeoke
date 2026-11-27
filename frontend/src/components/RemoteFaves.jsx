@@ -1,3 +1,51 @@
+import SongList from "./SongList";
+import { RemoteContext } from "./Remote";
+import { useContext } from "react";
+import { MdOutlinePlaylistRemove, MdOutlinePlayArrow } from "react-icons/md";
+import { emitEvent } from "../util/socket";
+
+function QueueListItemOptions({ video }) {
+  const { removeFromFaves } = useContext(RemoteContext);
+
+  return (
+    <div className="flex justify-end items-center grow">
+      <button type="button" className="flex justify-center items-center size-8">
+        <MdOutlinePlayArrow
+          size={30}
+          onClick={() => {
+            emitEvent("add-to-queue", { video });
+          }}
+        />
+      </button>
+      <button type="button" className="flex justify-center items-center size-8">
+        <MdOutlinePlaylistRemove
+          size={30}
+          onClick={() => {
+            removeFromFaves(video.id);
+          }}
+        />
+      </button>
+    </div>
+  );
+}
+
 export default function RemoteFaves({ isActive }) {
-  return <div className={`px-2 ${isActive ? "" : "hidden"}`}>Hello</div>;
+  const { faves } = useContext(RemoteContext);
+
+  return (
+    <div className={`px-2 ${isActive ? "" : "hidden"}`}>
+      {faves.length ? (
+        <div>
+          <div className="pb-2 text-sm font-bold">YOUR FAVORITE SONGS</div>
+          <SongList
+            items={faves}
+            emptyMessage="Nothing"
+            OptionsElement={QueueListItemOptions}
+          />
+        </div>
+      ) : (
+        <div className="my-2 h-10">You have no favorite songs yet.</div>
+      )}
+    </div>
+  );
 }

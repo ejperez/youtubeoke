@@ -11,7 +11,7 @@ const viewIcons = {
 
 export default function RemoteNav({ currentView, setCurrentView, views }) {
   return (
-    <div className="flex fixed bottom-0 z-1 w-full bg-black/30 p-6 backdrop-blur-md py-1 px-2 gap-4 justify-center pb-[env(safe-area-inset-bottom)]">
+    <div className="flex fixed bottom-0 z-1 w-full bg-black/30 p-6 backdrop-blur-md py-1 px-2 gap-4 justify-center pb-[env(safe-area-inset-bottom)] rounded-t-2xl round-tr-2xl">
       {views.map((view) => (
         <button
           key={view}
@@ -19,9 +19,9 @@ export default function RemoteNav({ currentView, setCurrentView, views }) {
           onClick={() => setCurrentView(view)}
           title="Click to see favorites"
           className={cn(
-            "p-1 w-14 rounded-md flex flex-col justify-center items-center gap-1",
+            "p-1 w-12 rounded-md flex flex-col justify-center items-center gap-1 text-xs",
             {
-              "bg-white/60 ": currentView === view,
+              "bg-white/80 text-black ": currentView === view,
             },
           )}
         >

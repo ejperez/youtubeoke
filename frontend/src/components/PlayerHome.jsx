@@ -3,7 +3,7 @@ import { QRCode } from "react-qr-code";
 export default function PlayerHome({ playerID, remoteLink }) {
   return (
     <div className="flex flex-col h-full w-full justify-center">
-      <div className="flex justify-center items-center gap-8 z-2">
+      <div className="flex flex-col md:flex-row justify-center items-center gap-8 z-2 text-center md:text-left">
         <div>
           <h1 className="lg:text-7xl md:text-5xl text-4xl font-heading">
             Welcome <br />
@@ -28,7 +28,7 @@ export default function PlayerHome({ playerID, remoteLink }) {
       </div>
 
       <video
-        className="fixed top-0 left-0 w-full h-full opacity-80"
+        className="fixed top-0 left-0 w-full h-full opacity-80 hidden md:block"
         autoPlay
         loop
         muted

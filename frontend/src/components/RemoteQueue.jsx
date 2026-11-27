@@ -7,17 +7,25 @@ import {
   MdOutlineRestartAlt,
   MdOutlinePause,
 } from "react-icons/md";
+import { FaHeart } from "react-icons/fa";
 import { createContext, useContext } from "react";
+import { RemoteContext } from "./Remote";
 
 const QueueContext = createContext(null);
 
 function QueueListItemOptions({ video }) {
+  const { addFave, isInFaves } = useContext(RemoteContext);
+
   return (
     <div className="flex justify-end items-center grow">
-      <button
-        type="button"
-        className="flex justify-center items-center size-12"
-      >
+      <button type="button" className="flex justify-center items-center size-8">
+        {isInFaves(video.id) ? (
+          <FaHeart size={18} color="green" />
+        ) : (
+          <FaHeart size={18} onClick={() => addFave(video)} />
+        )}
+      </button>
+      <button type="button" className="flex justify-center items-center size-8">
         <MdOutlinePlayArrow
           size={30}
           onClick={() => {
@@ -26,10 +34,7 @@ function QueueListItemOptions({ video }) {
           }}
         />
       </button>
-      <button
-        type="button"
-        className="flex justify-center items-center size-12"
-      >
+      <button type="button" className="flex justify-center items-center size-8">
         <MdOutlinePlaylistRemove
           size={30}
           onClick={() => {
@@ -43,13 +48,18 @@ function QueueListItemOptions({ video }) {
 
 function CurrentVideoListItemOptions({ video }) {
   const { playerIsPlaying } = useContext(QueueContext);
+  const { addFave, isInFaves } = useContext(RemoteContext);
 
   return (
     <div className="flex justify-end items-center grow">
-      <button
-        type="button"
-        className="flex justify-center items-center size-12"
-      >
+      <button type="button" className="flex justify-center items-center size-8">
+        {isInFaves(video.id) ? (
+          <FaHeart size={18} color="green" />
+        ) : (
+          <FaHeart size={18} onClick={() => addFave(video)} />
+        )}
+      </button>
+      <button type="button" className="flex justify-center items-center size-8">
         {playerIsPlaying ? (
           <MdOutlinePause
             size={30}
@@ -66,10 +76,7 @@ function CurrentVideoListItemOptions({ video }) {
           />
         )}
       </button>
-      <button
-        type="button"
-        className="flex justify-center items-center size-12"
-      >
+      <button type="button" className="flex justify-center items-center size-8">
         <MdOutlineRestartAlt
           size={30}
           onClick={() => {
