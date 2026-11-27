@@ -4,6 +4,7 @@ import RemoteNav from "./RemoteNav";
 import RemoteSearch from "./RemoteSearch";
 import RemoteSongBook from "./RemoteSongBook";
 import RemoteQueue from "./RemoteQueue";
+import RemoteFaves from "./RemoteFaves";
 import { joinRoom } from "../util/socket";
 
 export default function Remote() {
@@ -56,7 +57,13 @@ export default function Remote() {
 
   return (
     <>
-      <header>
+      <div className="mb-14 pt-2">
+        <RemoteSongBook isActive={currentView === "Song Book"} />
+        <RemoteSearch isActive={currentView === "Search"} />
+        <RemoteQueue isActive={currentView === "Queue"} />
+        <RemoteFaves isActive={currentView === "Faves"} />
+      </div>
+      <footer>
         <RemoteNav
           {...{
             currentView,
@@ -64,13 +71,7 @@ export default function Remote() {
             views,
           }}
         />
-      </header>
-
-      <div className="mt-12">
-        <RemoteSongBook isActive={currentView === "Song Book"} />
-        <RemoteSearch isActive={currentView === "Search"} />
-        <RemoteQueue isActive={currentView === "Queue"} />
-      </div>
+      </footer>
     </>
   );
 }

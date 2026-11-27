@@ -124,7 +124,7 @@ function SearchForm({ setSearchTerm }) {
     <form onSubmit={handleSubmit} className="w-full">
       <input
         name="search"
-        className="border-2 border-white w-full rounded-2xl p-2"
+        className="bg-white text-black w-full rounded-2xl p-2"
         type="search"
         placeholder="Search title, artist or channel name"
       />

@@ -6,7 +6,7 @@ export default function useRemoteView() {
   const views = useMemo(
     () =>
       noDownloads
-        ? ["Search", "Queue"]
+        ? ["Faves", "Search", "Queue"]
         : ["Song Book", "Search", "Queue"],
     [noDownloads],
   );

@@ -60,20 +60,11 @@ export default function PlayerScore({ callback }) {
   }, []);
 
   return (
-    <div className="flex justify-center h-full">
+    <div className="flex justify-center h-full bg-[url(bg-landscape.png)] bg-cover">
       <div className="flex justify-center items-center flex-col">
         <div className="font-heading text-[200px] leading-48 z-1">{score}</div>
         {message && <div className="z-1 text-2xl">{message}</div>}
       </div>
-      <video
-        className="fixed -top-25 w-auto min-w-full min-h-[120%] max-w-none opacity-50"
-        autoPlay
-        loop
-        muted
-      >
-        <source src="/video.mp4" type="video/mp4" />
-        Your browser does not support the video tag.
-      </video>
     </div>
   );
 }

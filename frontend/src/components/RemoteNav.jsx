@@ -1,16 +1,17 @@
 import { cn } from "../util/util";
 import { MdMenuBook } from "react-icons/md";
-import { FaYoutube, FaListUl } from "react-icons/fa";
+import { FaYoutube, FaListUl, FaHeart } from "react-icons/fa";
 
 const viewIcons = {
+  Faves: <FaHeart size={16} />,
   "Song Book": <MdMenuBook size={20} />,
   Search: <FaYoutube size={20} />,
-  Queue: <FaListUl size={20} />,
+  Queue: <FaListUl size={16} />,
 };
 
 export default function RemoteNav({ currentView, setCurrentView, views }) {
   return (
-    <div className="flex fixed top-0 z-1 w-full bg-black/80 py-1 px-2 gap-1 justify-around">
+    <div className="flex fixed bottom-0 z-1 w-full bg-black/30 p-6 backdrop-blur-md py-1 px-2 gap-4 justify-center pb-[env(safe-area-inset-bottom)]">
       {views.map((view) => (
         <button
           key={view}
@@ -18,14 +19,14 @@ export default function RemoteNav({ currentView, setCurrentView, views }) {
           onClick={() => setCurrentView(view)}
           title="Click to see favorites"
           className={cn(
-            "rounded-2xl border-2 p-1 w-full h-9 flex justify-center items-center gap-1",
+            "p-1 w-14 rounded-md flex flex-col justify-center items-center gap-1",
             {
-              "bg-white text-black border-white": currentView === view,
+              "bg-white/60 ": currentView === view,
             },
           )}
         >
-          {viewIcons[view]}
-          {view}
+          <div>{viewIcons[view]}</div>
+          <div>{view}</div>
         </button>
       ))}
     </div>
