@@ -115,9 +115,7 @@ function SearchForm({ setSearchTerm }) {
     const formData = new FormData(e.currentTarget);
     const data = Object.fromEntries(formData.entries());
 
-    if (data.search.trim() === "") return;
-
-    setSearchTerm(data.search + " karaoke");
+    setSearchTerm(data.search === "" ? "karaoke" : data.search + " karaoke");
   };
 
   return (
@@ -149,17 +147,17 @@ export default function RemoteSearch({ isActive }) {
     <div className={`px-2 ${isActive ? "" : "hidden"}`}>
       <SearchForm {...{ setSearchTerm }} />
       <div className="mt-2">
-        {searchTerm === "" ? (
-          <div className="pb-2 text-sm">
-            The audience is waiting. Seach and pick a song from here.
-          </div>
-        ) : items.length === 0 && !isLoadingMore && !isLoadingSearch ? (
-          <div className="pb-2 text-sm font-bold">NO RESULTS</div>
+        {items.length === 0 && !isLoadingMore && !isLoadingSearch ? (
+          <div className="pb-2 text-sm font-bold text-center">NO RESULTS</div>
         ) : isLoadingSearch ? (
           <div className="my-2 h-10">Loading results...</div>
         ) : (
           <>
-            <div className="pb-2 text-sm font-bold">SEARCH RESULTS</div>
+            <div className="pb-2 text-sm font-bold text-center">
+              {searchTerm === "karaoke"
+                ? "RECOMMENDED SONGS"
+                : `SEARCH RESULTS FOR "${searchTerm.replace(" karaoke", "")}"`}
+            </div>
 
             <SearchList
               items={items.filter(

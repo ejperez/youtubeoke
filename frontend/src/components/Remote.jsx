@@ -7,7 +7,8 @@ import RemoteQueue from "./RemoteQueue";
 import RemoteFaves from "./RemoteFaves";
 import { joinRoom } from "../util/socket";
 import useRemoteFaves from "../hooks/useRemoteFaves";
-import { createContext } from "react";
+import { createContext, useContext } from "react";
+import { RuntimeConfigContext } from "../util/runtimeConfigContext";
 
 export const RemoteContext = createContext(null);
 
@@ -16,6 +17,7 @@ export default function Remote() {
   const roomId = new URLSearchParams(window.location.search).get("room");
   const [joinResult, setJoinResult] = useState(null);
   const { faves, addFave, isInFaves, removeFromFaves } = useRemoteFaves();
+  const { noDownloads } = useContext(RuntimeConfigContext);
 
   useEffect(() => {
     let isActive = true;
@@ -65,7 +67,9 @@ export default function Remote() {
       value={{ faves, addFave, isInFaves, removeFromFaves }}
     >
       <div className="mb-13 pt-2">
-        <RemoteSongBook isActive={currentView === "Song Book"} />
+        {!noDownloads && (
+          <RemoteSongBook isActive={currentView === "Song Book"} />
+        )}
         <RemoteSearch isActive={currentView === "Search"} />
         <RemoteQueue isActive={currentView === "Queue"} />
         <RemoteFaves isActive={currentView === "Faves"} />

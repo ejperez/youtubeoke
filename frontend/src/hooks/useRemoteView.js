@@ -10,7 +10,7 @@ export default function useRemoteView() {
         : ["Song Book", "Search", "Queue"],
     [noDownloads],
   );
-  const [currentView, setCurrentView] = useState(views[0]);
+  const [currentView, setCurrentView] = useState("Search");
 
   return { currentView, setCurrentView, views };
 }

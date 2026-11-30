@@ -67,31 +67,30 @@ const getNextPage = async () => {
 };
 
 export default function useRemoteSearch() {
-  const [searchTerm, setSearchTerm] = useState("");
+  const [searchTerm, setSearchTerm] = useState("karaoke");
   const [items, setItems] = useState([]);
   const [hasNextPage, setHasNextPage] = useState(false);
   const [isLoadingMore, setIsLoadingMore] = useState(false);
   const [isLoadingSearch, setIsLoadingSearch] = useState(false);
   const [error, setError] = useState(null);
 
-  useEffect(() => {
-    async function doSearch() {
-      if (searchTerm === "") return;
+  async function doSearch() {
+    console.log("doSearch");
+    setIsLoadingSearch(true);
 
-      setIsLoadingSearch(true);
+    try {
+      const result = await search(searchTerm);
 
-      try {
-        const result = await search(searchTerm);
-
-        setItems(result.items);
-        setHasNextPage(result.hasNextPage);
-      } catch (error) {
-        setError(error.message);
-      }
-
-      setIsLoadingSearch(false);
+      setItems(result.items);
+      setHasNextPage(result.hasNextPage);
+    } catch (error) {
+      setError(error.message);
     }
 
+    setIsLoadingSearch(false);
+  }
+
+  useEffect(() => {
     doSearch();
   }, [searchTerm]);
 
@@ -114,7 +113,7 @@ export default function useRemoteSearch() {
           top: window.innerHeight - 100,
           behavior: "smooth",
         });
-      }, 100);
+      }, 50);
     } catch (error) {
       setError(error.message);
     }

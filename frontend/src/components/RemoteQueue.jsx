@@ -94,29 +94,37 @@ export default function RemoteQueue({ isActive }) {
 
   return (
     <QueueContext.Provider value={{ playerIsPlaying }}>
-      <div className={`px-4 ${isActive ? "" : "hidden"}`}>
-        <div className="pb-2 text-sm font-bold">NOW PLAYING</div>
+      <div className={`px-4 text-center ${isActive ? "" : "hidden"}`}>
+        {currentVideo || currentQueue.length ? (
+          <>
+            <div className="pb-2 text-sm font-bold">NOW PLAYING</div>
 
-        {isQueueLoading ? (
-          <div className="my-2 h-10">Loading queue...</div>
+            {isQueueLoading ? (
+              <div className="my-2 h-10">Loading queue...</div>
+            ) : (
+              <SongList
+                items={currentVideo ? [currentVideo] : null}
+                emptyMessage="Nothing"
+                OptionsElement={CurrentVideoListItemOptions}
+              />
+            )}
+
+            <div className="pb-2 pt-4 text-sm font-bold">IN QUEUE</div>
+
+            {isQueueLoading ? (
+              <div className="my-2 h-10">Loading queue...</div>
+            ) : (
+              <SongList
+                items={currentQueue}
+                emptyMessage="Nothing"
+                OptionsElement={QueueListItemOptions}
+              />
+            )}
+          </>
         ) : (
-          <SongList
-            items={currentVideo ? [currentVideo] : null}
-            emptyMessage="Nothing"
-            OptionsElement={CurrentVideoListItemOptions}
-          />
-        )}
-
-        <div className="pb-2 pt-4 text-sm font-bold">IN QUEUE</div>
-
-        {isQueueLoading ? (
-          <div className="my-2 h-10">Loading queue...</div>
-        ) : (
-          <SongList
-            items={currentQueue}
-            emptyMessage="Nothing"
-            OptionsElement={QueueListItemOptions}
-          />
+          <div className="absolute inset-0 place-self-center">
+            The queue is empty.
+          </div>
         )}
       </div>
     </QueueContext.Provider>

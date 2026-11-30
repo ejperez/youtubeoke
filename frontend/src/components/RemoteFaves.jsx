@@ -36,7 +36,9 @@ export default function RemoteFaves({ isActive }) {
     <div className={`px-2 ${isActive ? "" : "hidden"}`}>
       {faves.length ? (
         <div>
-          <div className="pb-2 text-sm font-bold">YOUR FAVORITE SONGS</div>
+          <div className="pb-2 text-sm font-bold text-center">
+            YOUR FAVORITE SONGS
+          </div>
           <SongList
             items={faves}
             emptyMessage="Nothing"
@@ -44,7 +46,9 @@ export default function RemoteFaves({ isActive }) {
           />
         </div>
       ) : (
-        <div className="my-2 h-10">You have no favorite songs yet.</div>
+        <div className="absolute inset-0 place-self-center">
+          You have no favorite songs yet.
+        </div>
       )}
     </div>
   );
