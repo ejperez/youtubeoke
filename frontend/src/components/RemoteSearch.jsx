@@ -12,6 +12,7 @@ import SearchList from "./SearchList";
 import useRemoteDownloads from "../hooks/useRemoteDownloads";
 import useRuntimeConfig from "../util/useRuntimeConfig";
 import { emitEvent } from "../util/socket";
+import SparkleButton from "./SparkleButton";
 
 function SearchListItemOptions({ video }) {
   const { download, latestDownloadedId, latestFailedId } = useRemoteDownloads();
@@ -78,41 +79,22 @@ function SearchListItemOptions({ video }) {
 }
 
 function SearchListingItemNoDownloadOptions({ video }) {
-  const [isClicked, setIsClicked] = useState(false);
-
-  useEffect(() => {
-    if (isClicked) {
-      setTimeout(() => {
-        setIsClicked(false);
-      }, 1000);
-    }
-  }, [isClicked, setIsClicked]);
-
   return (
     <div className="flex justify-end items-center grow">
-      {isClicked ? (
-        <div className="flex items-center justify-center size-12">
-          <MdOutlinePlaylistAddCheck size={32} color="green" />
-        </div>
-      ) : (
-        <button
-          type="button"
-          className="flex items-center justify-center size-12"
-          onClick={() => {
-            setIsClicked(true);
-            emitEvent("add-to-queue", {
-              video: {
-                id: video.id,
-                isYT: true,
-                channelName: video.channel,
-                title: video.title,
-              },
-            });
-          }}
-        >
-          <MdOutlinePlaylistAdd size={30} />
-        </button>
-      )}
+      <SparkleButton
+        onClick={() => {
+          emitEvent("add-to-queue", {
+            video: {
+              id: video.id,
+              isYT: true,
+              channelName: video.channel,
+              title: video.title,
+            },
+          });
+        }}
+        children={<MdOutlinePlaylistAdd size={30} />}
+        onClickChildren={<MdOutlinePlaylistAddCheck size={32} color="green" />}
+      />
     </div>
   );
 }

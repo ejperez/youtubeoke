@@ -11,22 +11,26 @@ import { FaHeart } from "react-icons/fa";
 import { createContext, useContext } from "react";
 import { RemoteContext } from "./Remote";
 import RemoteError from "./RemoteError";
+import SparkleButton from "./SparkleButton";
 
 const QueueContext = createContext(null);
 
 function QueueListItemOptions({ video }) {
-  const { addFave, isInFaves } = useContext(RemoteContext);
+  const { addFave } = useContext(RemoteContext);
 
   return (
     <div className="flex justify-end items-center grow">
-      <button type="button" className="flex justify-center items-center size-8">
-        {isInFaves(video.id) ? (
-          <FaHeart size={18} color="green" />
-        ) : (
-          <FaHeart size={18} onClick={() => addFave(video)} />
-        )}
-      </button>
-      <button type="button" className="flex justify-center items-center size-8">
+      <SparkleButton
+        onClick={() => {
+          addFave(video);
+        }}
+        children={<FaHeart size={18} />}
+        onClickChildren={<FaHeart size={18} color="green" />}
+      />
+      <button
+        type="button"
+        className="flex justify-center items-center size-12"
+      >
         <MdOutlinePlayArrow
           size={30}
           onClick={() => {
@@ -35,7 +39,10 @@ function QueueListItemOptions({ video }) {
           }}
         />
       </button>
-      <button type="button" className="flex justify-center items-center size-8">
+      <button
+        type="button"
+        className="flex justify-center items-center size-12"
+      >
         <MdOutlinePlaylistRemove
           size={30}
           onClick={() => {
@@ -49,18 +56,21 @@ function QueueListItemOptions({ video }) {
 
 function CurrentVideoListItemOptions({ video }) {
   const { playerIsPlaying } = useContext(QueueContext);
-  const { addFave, isInFaves } = useContext(RemoteContext);
+  const { addFave } = useContext(RemoteContext);
 
   return (
     <div className="flex justify-end items-center grow">
-      <button type="button" className="flex justify-center items-center size-8">
-        {isInFaves(video.id) ? (
-          <FaHeart size={18} color="green" />
-        ) : (
-          <FaHeart size={18} onClick={() => addFave(video)} />
-        )}
-      </button>
-      <button type="button" className="flex justify-center items-center size-8">
+      <SparkleButton
+        onClick={() => {
+          addFave(video);
+        }}
+        children={<FaHeart size={18} />}
+        onClickChildren={<FaHeart size={18} color="green" />}
+      />
+      <button
+        type="button"
+        className="flex justify-center items-center size-12"
+      >
         {playerIsPlaying ? (
           <MdOutlinePause
             size={30}
@@ -77,7 +87,10 @@ function CurrentVideoListItemOptions({ video }) {
           />
         )}
       </button>
-      <button type="button" className="flex justify-center items-center size-8">
+      <button
+        type="button"
+        className="flex justify-center items-center size-12"
+      >
         <MdOutlineRestartAlt
           size={30}
           onClick={() => {

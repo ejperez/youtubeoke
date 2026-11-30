@@ -1,31 +1,29 @@
 import SongList from "./SongList";
 import { RemoteContext } from "./Remote";
 import { useContext } from "react";
-import { MdOutlinePlaylistRemove, MdOutlinePlayArrow } from "react-icons/md";
+import { MdOutlinePlaylistAdd } from "react-icons/md";
+import { FaHeartBroken } from "react-icons/fa";
 import { emitEvent } from "../util/socket";
+import SparkleButton from "./SparkleButton";
 
 function QueueListItemOptions({ video }) {
   const { removeFromFaves } = useContext(RemoteContext);
 
   return (
     <div className="flex justify-end items-center grow">
+      <SparkleButton
+        onClick={() => {
+          emitEvent("add-to-queue", { video });
+        }}
+        children={<MdOutlinePlaylistAdd size={30} />}
+        onClickChildren={<MdOutlinePlaylistAdd size={30} color="green" />}
+      />
       <button
         type="button"
         className="flex items-center justify-center size-12"
       >
-        <MdOutlinePlayArrow
-          size={30}
-          onClick={() => {
-            emitEvent("add-to-queue", { video });
-          }}
-        />
-      </button>
-      <button
-        type="button"
-        className="flex items-center justify-center size-12"
-      >
-        <MdOutlinePlaylistRemove
-          size={30}
+        <FaHeartBroken
+          size={22}
           onClick={() => {
             removeFromFaves(video.id);
           }}
