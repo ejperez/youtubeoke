@@ -1,8 +1,4 @@
-export default function PlayerError({ video, onSkip }) {
-  const handlePlayInYT = () => {
-    document.location.href = `https://www.youtube.com/watch?v=${video.id}`;
-  };
-
+export default function PlayerError({ video, onSkip, onWatchInYT }) {
   return (
     <div className="relative flex items-center justify-center w-full text-2xl bg-red-950 flex-1">
       <div className="text-center">
@@ -15,7 +11,7 @@ export default function PlayerError({ video, onSkip }) {
           <button
             type="button"
             className="w-52 px-4 py-2 my-4 text-2xl text-black bg-white rounded-full"
-            onClick={handlePlayInYT}
+            onClick={onWatchInYT}
           >
             Watch on YouTube
           </button>

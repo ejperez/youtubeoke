@@ -9,7 +9,10 @@ function QueueListItemOptions({ video }) {
 
   return (
     <div className="flex justify-end items-center grow">
-      <button type="button" className="flex justify-center items-center size-8">
+      <button
+        type="button"
+        className="flex items-center justify-center size-12"
+      >
         <MdOutlinePlayArrow
           size={30}
           onClick={() => {
@@ -17,7 +20,10 @@ function QueueListItemOptions({ video }) {
           }}
         />
       </button>
-      <button type="button" className="flex justify-center items-center size-8">
+      <button
+        type="button"
+        className="flex items-center justify-center size-12"
+      >
         <MdOutlinePlaylistRemove
           size={30}
           onClick={() => {

@@ -1,12 +1,14 @@
 import { cn } from "../util/util";
 import { MdMenuBook } from "react-icons/md";
 import { FaYoutube, FaListUl, FaHeart } from "react-icons/fa";
+import { MdOutlineQrCode } from "react-icons/md";
 
 const viewIcons = {
   Faves: <FaHeart size={16} />,
   "Song Book": <MdMenuBook size={20} />,
   Search: <FaYoutube size={20} />,
   Queue: <FaListUl size={16} />,
+  QR: <MdOutlineQrCode size={16} />,
 };
 
 export default function RemoteNav({ currentView, setCurrentView, views }) {

@@ -39,6 +39,12 @@ export default function usePlayer(roomId) {
     }
   }, [queue, currentVideo]);
 
+  useEffect(() => {
+    if (hasError) {
+      emitEvent("video-error");
+    }
+  }, [hasError]);
+
   const broadcastQueue = () => {
     if (!roomJoinedRef.current) return;
 
@@ -130,6 +136,14 @@ export default function usePlayer(roomId) {
         case "get-player-state":
           broadcastPlayerStatus();
           break;
+        case "skip-video":
+          playNextInQueue();
+          setHasError(false);
+          break;
+        case "watch-in-yt":
+          handleWatchInYT();
+          setHasError(false);
+          break;
       }
     };
 
@@ -165,6 +179,10 @@ export default function usePlayer(roomId) {
     setHasError(false);
   };
 
+  const handleWatchInYT = () => {
+    document.location.href = `https://www.youtube.com/watch?v=${currentVideo.id}`;
+  };
+
   return {
     currentVideo,
     queue,
@@ -175,6 +193,7 @@ export default function usePlayer(roomId) {
     playNextInQueue,
     setHasError,
     handleSkip,
+    handleWatchInYT,
     broadcastPlayerStatus,
   };
 }

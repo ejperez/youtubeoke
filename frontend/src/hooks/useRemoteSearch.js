@@ -75,7 +75,6 @@ export default function useRemoteSearch() {
   const [error, setError] = useState(null);
 
   async function doSearch() {
-    console.log("doSearch");
     setIsLoadingSearch(true);
 
     try {

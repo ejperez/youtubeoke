@@ -5,6 +5,7 @@ import RemoteSearch from "./RemoteSearch";
 import RemoteSongBook from "./RemoteSongBook";
 import RemoteQueue from "./RemoteQueue";
 import RemoteFaves from "./RemoteFaves";
+import RemoteQR from "./RemoteQR";
 import { joinRoom } from "../util/socket";
 import useRemoteFaves from "../hooks/useRemoteFaves";
 import { createContext, useContext } from "react";
@@ -73,6 +74,7 @@ export default function Remote() {
         <RemoteSearch isActive={currentView === "Search"} />
         <RemoteQueue isActive={currentView === "Queue"} />
         <RemoteFaves isActive={currentView === "Faves"} />
+        <RemoteQR isActive={currentView === "QR"} />
       </div>
       <footer>
         <RemoteNav

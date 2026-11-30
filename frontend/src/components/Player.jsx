@@ -31,6 +31,7 @@ export default function Player() {
     setIsShowingScore,
     setHasError,
     handleSkip,
+    handleWatchInYT,
     broadcastPlayerStatus,
   } = usePlayer(roomId);
   const remoteUrl = new URL("remote", document.location.href);
@@ -46,11 +47,15 @@ export default function Player() {
           <PlayerStatusBar
             currentVideo={currentVideo}
             queue={queue}
-            remoteLink={remoteLink}
+            remoteLink={remoteUrl}
           />
 
           {hasError ? (
-            <PlayerError video={currentVideo} onSkip={handleSkip} />
+            <PlayerError
+              video={currentVideo}
+              onSkip={handleSkip}
+              onWatchInYT={handleWatchInYT}
+            />
           ) : (
             <div className="flex-1 overflow-hidden">
               <PlayerFrame

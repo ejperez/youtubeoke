@@ -80,6 +80,14 @@ function SearchListItemOptions({ video }) {
 function SearchListingItemNoDownloadOptions({ video }) {
   const [isClicked, setIsClicked] = useState(false);
 
+  useEffect(() => {
+    if (isClicked) {
+      setTimeout(() => {
+        setIsClicked(false);
+      }, 1000);
+    }
+  }, [isClicked, setIsClicked]);
+
   return (
     <div className="flex justify-end items-center grow">
       {isClicked ? (
