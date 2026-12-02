@@ -67,7 +67,7 @@ const getNextPage = async () => {
 };
 
 export default function useRemoteSearch() {
-  const [searchTerm, setSearchTerm] = useState("karaoke");
+  const [searchTerm, setSearchTerm] = useState("");
   const [items, setItems] = useState([]);
   const [hasNextPage, setHasNextPage] = useState(false);
   const [isLoadingMore, setIsLoadingMore] = useState(false);

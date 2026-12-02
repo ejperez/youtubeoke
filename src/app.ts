@@ -10,6 +10,7 @@ import { corsOptions, DOWNLOAD_DIR, NO_DOWNLOADS } from "./config.js";
 import createDownloadsRouter from "./routes/downloads.js";
 import createSearchRouter from "./routes/search.js";
 import createSongsRouter from "./routes/songs.js";
+import cacheRouter from "./routes/cache.js";
 import registerSocketHandlers from "./socket.js";
 
 export const createApplication = (
@@ -39,6 +40,7 @@ export const createApplication = (
   );
   app.use("/api/search", createSearchRouter(videoFileManager));
   app.use("/api/songs", createSongsRouter(videoFileManager));
+  app.use("/api/cache", cacheRouter);
   app.use("/static/downloads", express.static(DOWNLOAD_DIR));
   app.use("/", express.static("./frontend/dist"));
 
