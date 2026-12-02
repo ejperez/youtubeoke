@@ -175,11 +175,13 @@ export default function usePlayer(roomId) {
   }, [roomId]);
 
   const handleSkip = () => {
+    emitEvent("skipped-video");
     playNextInQueue();
     setHasError(false);
   };
 
   const handleWatchInYT = () => {
+    emitEvent("watched-in-yt");
     document.location.href = `https://www.youtube.com/watch?v=${currentVideo.id}`;
   };
 
