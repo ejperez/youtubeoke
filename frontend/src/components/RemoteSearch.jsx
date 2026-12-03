@@ -105,7 +105,7 @@ function SearchForm({ setSearchTerm, searchInputRef }) {
     const formData = new FormData(e.currentTarget);
     const data = Object.fromEntries(formData.entries());
 
-    setSearchTerm(data.search === "" ? "karaoke" : data.search + " karaoke");
+    setSearchTerm(data.search === "" ? "" : data.search + " karaoke");
   };
 
   return (

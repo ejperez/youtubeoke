@@ -6,8 +6,8 @@ export default function useRemoteView() {
   const views = useMemo(
     () =>
       noDownloads
-        ? ["Search", "Queue", "Faves", "QR"]
-        : ["Song Book", "Search", "Queue", "QR"],
+        ? ["Songs", "Search", "Queue", "Faves", "QR"]
+        : ["Songs", "Search", "Queue", "QR"],
     [noDownloads],
   );
   const [currentView, setCurrentView] = useState(views[0]);

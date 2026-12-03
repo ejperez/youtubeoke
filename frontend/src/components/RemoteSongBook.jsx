@@ -1,15 +1,12 @@
 import { useState } from "react";
-import { FaSortAlphaDown } from "react-icons/fa";
 import {
   MdChevronLeft,
   MdChevronRight,
   MdOutlinePlaylistAdd,
   MdOutlinePlaylistAddCheck,
-  MdDateRange,
 } from "react-icons/md";
 import useRemoteSongBook from "../hooks/useRemoteSongBook";
 import SongList from "./SongList";
-import { cn } from "../util/util";
 import { emitEvent } from "../util/socket";
 
 function SongListItemOptions({ video }) {
@@ -48,10 +45,13 @@ function SearchForm({ setCurrentSearch, setCurrentPage }) {
   };
 
   return (
-    <form onSubmit={handleSubmit} className="w-full">
+    <form
+      onSubmit={handleSubmit}
+      className="w-full fixed bottom-14 left-0 p-2 z-2"
+    >
       <input
         name="search"
-        className="border-2 border-white w-full rounded-2xl p-2"
+        className="bg-white text-black w-full rounded-2xl p-2 outline-none"
         type="search"
         placeholder="Search title, artist or channel name"
       />
@@ -104,42 +104,6 @@ function Pagination({ currentPage, setCurrentPage, maxPages }) {
   );
 }
 
-function Sort({ currentSort, setCurrentSort, setCurrentPage }) {
-  const handleClick = (sort) => {
-    setCurrentPage(1);
-    setCurrentSort(sort);
-  };
-
-  return (
-    <div className="flex gap-1">
-      <button
-        type="button"
-        onClick={() => {
-          handleClick("title");
-        }}
-        className={cn(
-          "bg-white/10 w-10 rounded-2xl flex justify-center items-center",
-          { "bg-white/30": currentSort === "title" },
-        )}
-      >
-        <FaSortAlphaDown size={20} />
-      </button>
-      <button
-        type="button"
-        onClick={() => {
-          handleClick("createdAt");
-        }}
-        className={cn(
-          "bg-white/10 w-10 rounded-2xl flex justify-center items-center",
-          { "bg-white/30": currentSort === "createdAt" },
-        )}
-      >
-        <MdDateRange size={20} />
-      </button>
-    </div>
-  );
-}
-
 export default function RemoteSongBook({ isActive }) {
   const {
     getSongs,
@@ -161,13 +125,6 @@ export default function RemoteSongBook({ isActive }) {
             getSongs,
             currentSearch,
             setCurrentSearch,
-            setCurrentPage,
-          }}
-        />
-        <Sort
-          {...{
-            currentSort,
-            setCurrentSort,
             setCurrentPage,
           }}
         />
