@@ -25,7 +25,7 @@ export interface YoutubeSearchNormalizedResponse {
     channelTitle: string;
     thumbnail: string;
   }>;
-  nextPageToken?: string | undefined;
+  nextPage?: string | undefined;
 }
 
 const normalizeQuery = (query: string) =>
@@ -79,6 +79,6 @@ export const searchVideos = async (
         channelTitle: item.snippet.channelTitle,
         thumbnail: item.snippet.thumbnails.default?.url ?? "",
       })),
-    nextPageToken: data.nextPageToken,
+    nextPage: data.nextPageToken,
   };
 };

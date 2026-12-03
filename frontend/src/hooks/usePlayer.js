@@ -4,8 +4,20 @@ import useRuntimeConfig from "../util/useRuntimeConfig";
 
 export default function usePlayer(roomId) {
   const { noDownloads } = useRuntimeConfig();
-  const [currentVideo, setCurrentVideo] = useState(null);
-  const [queue, setQueueState] = useState([]);
+  const [currentVideo, setCurrentVideo] = useState(() => {
+    const rawValue = localStorage.getItem("current_video");
+
+    if (!rawValue) return null;
+
+    return JSON.parse(rawValue);
+  });
+  const [queue, setQueueState] = useState(() => {
+    const rawValue = localStorage.getItem("queue");
+
+    if (!rawValue) return [];
+
+    return JSON.parse(rawValue);
+  });
   const [hasError, setHasError] = useState(false);
   const [isShowingScore, setIsShowingScore] = useState(false);
   const setQueue = useCallback((nextQueue) => {
@@ -37,6 +49,9 @@ export default function usePlayer(roomId) {
     if (!currentVideo) {
       playNextInQueue();
     }
+
+    localStorage.setItem("current_video", JSON.stringify(currentVideo));
+    localStorage.setItem("queue", JSON.stringify(queue));
   }, [queue, currentVideo]);
 
   useEffect(() => {
@@ -137,12 +152,12 @@ export default function usePlayer(roomId) {
           broadcastPlayerStatus();
           break;
         case "skip-video":
-          playNextInQueue();
           setHasError(false);
+          playNextInQueue();
           break;
         case "watch-in-yt":
-          handleWatchInYT();
           setHasError(false);
+          handleWatchInYT();
           break;
       }
     };
@@ -182,7 +197,9 @@ export default function usePlayer(roomId) {
 
   const handleWatchInYT = () => {
     emitEvent("watched-in-yt");
-    document.location.href = `https://www.youtube.com/watch?v=${currentVideo.id}`;
+    window.location.assign(
+      `https://www.youtube.com/watch?v=${currentVideoRef.current.id}`,
+    );
   };
 
   return {
