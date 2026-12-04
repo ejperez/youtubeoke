@@ -8,8 +8,7 @@ import RemoteFaves from "./RemoteFaves";
 import RemoteQR from "./RemoteQR";
 import { joinRoom } from "../util/socket";
 import useRemoteFaves from "../hooks/useRemoteFaves";
-import { createContext, useContext } from "react";
-import { RuntimeConfigContext } from "../util/runtimeConfigContext";
+import { createContext } from "react";
 
 export const RemoteContext = createContext(null);
 
@@ -18,7 +17,13 @@ export default function Remote() {
   const roomId = new URLSearchParams(window.location.search).get("room");
   const [joinResult, setJoinResult] = useState(null);
   const { faves, addFave, isInFaves, removeFromFaves } = useRemoteFaves();
-  const { noDownloads } = useContext(RuntimeConfigContext);
+
+  useEffect(() => {
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth",
+    });
+  }, [currentView]);
 
   useEffect(() => {
     let isActive = true;
