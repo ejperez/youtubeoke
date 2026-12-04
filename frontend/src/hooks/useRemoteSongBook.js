@@ -4,7 +4,6 @@ import { BACKEND_URL } from "../util/config";
 import { fetchJson } from "../util/api";
 
 const BACKEND_API = BACKEND_URL + "/api/songs";
-const PER_PAGE = 10;
 
 export default function useRemoteSongBook() {
   const [currentSearch, setCurrentSearch] = useState("");
@@ -21,7 +20,7 @@ export default function useRemoteSongBook() {
     initialPageParam: 1,
     queryFn: ({ pageParam, signal }) => {
       const params = new URLSearchParams({
-        per_page: PER_PAGE,
+        per_page: 50,
         page: pageParam,
         search: currentSearch,
       });

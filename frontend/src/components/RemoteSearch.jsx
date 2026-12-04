@@ -15,12 +15,8 @@ import { emitEvent } from "../util/socket";
 import SparkleButton from "./SparkleButton";
 
 function SearchListItemOptions({ video }) {
-  const {
-    download,
-    downloadError,
-    latestDownloadedId,
-    latestFailedId,
-  } = useRemoteDownloads();
+  const { download, downloadError, latestDownloadedId, latestFailedId } =
+    useRemoteDownloads();
 
   const [isClicked, setIsClicked] = useState(false);
 
@@ -98,7 +94,6 @@ function SearchListingItemNoDownloadOptions({ video }) {
           emitEvent("add-to-queue", {
             video: {
               id: video.id,
-              isYT: true,
               channelTitle: video.channelTitle,
               title: video.title,
             },
