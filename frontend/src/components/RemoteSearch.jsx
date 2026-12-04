@@ -146,7 +146,11 @@ export default function RemoteSearch({ isActive }) {
   } = useRemoteSearch();
 
   useEffect(() => {
-    if (isActive && searchInputRef.current) {
+    if (
+      isActive &&
+      searchInputRef.current &&
+      searchInputRef.current.value === ""
+    ) {
       searchInputRef.current.focus?.();
     }
   }, [isActive]);

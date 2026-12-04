@@ -11,7 +11,7 @@ const CACHE_TABLE = "youtubeoke_cache";
 export const searchCache = async (q: string, from: number, to: number) => {
   const { data, error, count } = await supabase
     .from(CACHE_TABLE)
-    .select()
+    .select("*", { count: "estimated" })
     .or(`data->>title.ilike.%${q}%,data->>channelTitle.ilike.%${q}%`)
     .order("data->>title", { ascending: true })
     .range(from, to);
