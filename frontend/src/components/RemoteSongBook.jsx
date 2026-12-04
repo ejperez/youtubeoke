@@ -1,13 +1,12 @@
 import { useState } from "react";
 import {
-  MdChevronLeft,
-  MdChevronRight,
   MdOutlinePlaylistAdd,
   MdOutlinePlaylistAddCheck,
 } from "react-icons/md";
 import useRemoteSongBook from "../hooks/useRemoteSongBook";
 import SongList from "./SongList";
 import { emitEvent } from "../util/socket";
+import ErrorComponent from "./ErrorComponent";
 
 function SongListItemOptions({ video }) {
   const [isClicked, setIsClicked] = useState(false);
@@ -35,13 +34,12 @@ function SongListItemOptions({ video }) {
   );
 }
 
-function SearchForm({ setCurrentSearch, setCurrentPage }) {
+function SearchForm({ setCurrentSearch }) {
   const handleSubmit = (e) => {
     e.preventDefault();
     const formData = new FormData(e.currentTarget);
     const data = Object.fromEntries(formData.entries());
     setCurrentSearch(data.search);
-    setCurrentPage(1);
   };
 
   return (
@@ -59,76 +57,31 @@ function SearchForm({ setCurrentSearch, setCurrentPage }) {
   );
 }
 
-function Pagination({ currentPage, setCurrentPage, maxPages }) {
-  const handlePrevious = () => {
-    setCurrentPage((page) => page - 1);
-    setTimeout(() => {
-      window.scrollTo({
-        left: 0,
-        top: 0,
-        behavior: "smooth",
-      });
-    }, 100);
-  };
-
-  const handleNext = () => {
-    setCurrentPage((page) => page + 1);
-    setTimeout(() => {
-      window.scrollTo({
-        left: 0,
-        top: 0,
-        behavior: "smooth",
-      });
-    }, 100);
-  };
-
-  return (
-    <div className="grid grid-cols-2 gap-2">
-      <button
-        disabled={currentPage === 1}
-        onClick={handlePrevious}
-        type="button"
-        className="px-1 flex justify-center items-center rounded-2xl bg-white/30 py-2 disabled:cursor-not-allowed disabled:opacity-50"
-      >
-        <MdChevronLeft size={20} /> Previous page
-      </button>
-      <button
-        disabled={currentPage === maxPages}
-        onClick={handleNext}
-        type="button"
-        className="px-1 flex justify-center items-center rounded-2xl bg-white/30 py-2 disabled:cursor-not-allowed disabled:opacity-50"
-      >
-        Next page <MdChevronRight size={20} />
-      </button>
-    </div>
-  );
-}
-
 export default function RemoteSongBook({ isActive }) {
   const {
-    getSongs,
     songs,
-    maxPages,
-    currentPage,
-    setCurrentPage,
     currentSearch,
     setCurrentSearch,
+    hasNextPage,
+    loadMoreHandler,
+    isLoadingMore,
+    isLoading,
+    error,
   } = useRemoteSongBook();
 
   return (
     <div className={`flex flex-col gap-2 px-2 ${isActive ? "" : "hidden"}`}>
       <div className="flex gap-2">
-        <SearchForm
-          {...{
-            getSongs,
-            currentSearch,
-            setCurrentSearch,
-            setCurrentPage,
-          }}
-        />
+        <SearchForm {...{ setCurrentSearch }} />
       </div>
 
-      {(currentSearch !== "" && songs.length === 0) || songs.length ? (
+      {error && songs.length === 0 ? (
+        <ErrorComponent className="mt-2" message={error.message} />
+      ) : isLoading ? (
+        <div className="my-2 h-10" role="status">
+          Loading songs...
+        </div>
+      ) : (currentSearch !== "" && songs.length === 0) || songs.length ? (
         <SongList
           items={songs}
           OptionsElement={SongListItemOptions}
@@ -139,7 +92,23 @@ export default function RemoteSongBook({ isActive }) {
           No songs in the library yet
         </div>
       )}
-      <Pagination {...{ getSongs, currentPage, setCurrentPage, maxPages }} />
+      {hasNextPage && !isLoadingMore && (
+        <button
+          className="w-full p-2 bg-black/60 my-2 rounded-2xl"
+          type="button"
+          onClick={loadMoreHandler}
+        >
+          Load more
+        </button>
+      )}
+      {isLoadingMore && (
+        <div className="my-2 h-10" role="status">
+          Loading more...
+        </div>
+      )}
+      {error && songs.length > 0 && (
+        <ErrorComponent className="mt-2" message={error.message} />
+      )}
     </div>
   );
 }

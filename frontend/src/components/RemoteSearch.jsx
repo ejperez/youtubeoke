@@ -15,7 +15,12 @@ import { emitEvent } from "../util/socket";
 import SparkleButton from "./SparkleButton";
 
 function SearchListItemOptions({ video }) {
-  const { download, latestDownloadedId, latestFailedId } = useRemoteDownloads();
+  const {
+    download,
+    downloadError,
+    latestDownloadedId,
+    latestFailedId,
+  } = useRemoteDownloads();
 
   const [isClicked, setIsClicked] = useState(false);
 
@@ -29,7 +34,11 @@ function SearchListItemOptions({ video }) {
     if (video.isDownloaded) {
       emitEvent("request-add-to-queue", { video });
     } else {
-      await download(video.id, addToQueue);
+      try {
+        await download(video.id, addToQueue);
+      } catch {
+        return;
+      }
     }
 
     setIsClicked(true);
@@ -37,6 +46,9 @@ function SearchListItemOptions({ video }) {
 
   return (
     <div className="flex justify-end items-center grow">
+      {downloadError && (
+        <ErrorComponent className="mt-2" message={downloadError} />
+      )}
       {video.isDownloaded && isClicked ? (
         <div className="flex items-center justify-center size-12">
           <MdOutlinePlaylistAddCheck size={30} color="green" />
@@ -152,6 +164,8 @@ export default function RemoteSearch({ isActive }) {
       <div className="mt-2">
         {searchTerm === "" ? (
           <></>
+        ) : items.length === 0 && error ? (
+          <ErrorComponent className="mt-2" message={error} />
         ) : items.length === 0 && !isLoadingMore && !isLoadingSearch ? (
           <div className="pb-2 text-sm font-bold text-center">NO RESULTS</div>
         ) : isLoadingSearch ? (

@@ -27,6 +27,7 @@
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.120.0",
+    "@tanstack/react-query": "^5.108.4",
     "better-queue": "^3.8.4",
     "cors": "^2.8.6",
     "dotenv": "^18.0.5",
