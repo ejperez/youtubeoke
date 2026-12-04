@@ -37,7 +37,7 @@ function createSongsRouter(videoFileManager: VideoFileManager) {
                 channelTitle: item.data.channelTitle,
               }))
             : [],
-          max_pages: Math.ceil(count ?? 0 / perPage),
+          max_pages: Math.ceil((count ?? 0) / perPage),
         };
       }
     } else {
