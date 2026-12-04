@@ -115,7 +115,7 @@ export default function RemoteQueue({ isActive }) {
 
   return (
     <QueueContext.Provider value={{ playerIsPlaying }}>
-      <div className={`px-4 text-center ${isActive ? "" : "hidden"}`}>
+      <div className={`px-2 text-center ${isActive ? "" : "hidden"}`}>
         {hasError ? (
           <RemoteError
             onSkip={handleSkip}

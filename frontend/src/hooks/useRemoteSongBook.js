@@ -1,44 +1,57 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
+import { useInfiniteQuery } from "@tanstack/react-query";
 import { BACKEND_URL } from "../util/config";
+import { fetchJson } from "../util/api";
 
 const BACKEND_API = BACKEND_URL + "/api/songs";
-const PER_PAGE = 10;
+const PER_PAGE = 50;
 
 export default function useRemoteSongBook() {
-  const [currentPage, setCurrentPage] = useState(1);
-  const [currentSort, setCurrentSort] = useState("createdAt");
   const [currentSearch, setCurrentSearch] = useState("");
-  const [songs, setSongs] = useState([]);
-  const [maxPages, setMaxPages] = useState(1);
+  const {
+    data,
+    error,
+    fetchNextPage,
+    hasNextPage = false,
+    isFetching,
+    isFetchingNextPage,
+    isPending,
+  } = useInfiniteQuery({
+    queryKey: ["remoteSongBook", currentSearch],
+    initialPageParam: 1,
+    queryFn: ({ pageParam, signal }) => {
+      const params = new URLSearchParams({
+        per_page: PER_PAGE,
+        page: pageParam,
+        search: currentSearch,
+      });
+      return fetchJson(`${BACKEND_API}?${params}`, { signal });
+    },
+    getNextPageParam: (lastPage, pages) =>
+      pages.length < lastPage.max_pages ? pages.length + 1 : undefined,
+  });
 
-  useEffect(() => {
-    getSongs();
-  }, [currentPage, currentSearch, currentSort]);
-
-  const getSongs = async () => {
-    const paramsObj = {
-      per_page: PER_PAGE,
-      page: currentPage,
-      sort: currentSort,
-      search: currentSearch,
-    };
-    const queryString = new URLSearchParams(paramsObj).toString();
-    const response = await fetch(`${BACKEND_API}?${queryString}`);
-    const result = await response.json();
-
-    setSongs(result.data);
-    setMaxPages(result.max_pages);
+  const loadMoreHandler = async () => {
+    const result = await fetchNextPage();
+    if (!result.isError) {
+      setTimeout(() => {
+        window.scrollBy({
+          left: 0,
+          top: window.innerHeight - 100,
+          behavior: "smooth",
+        });
+      }, 50);
+    }
   };
 
   return {
-    getSongs,
-    songs,
-    maxPages,
-    currentPage,
-    setCurrentPage,
-    currentSort,
-    setCurrentSort,
+    songs: data?.pages.flatMap((page) => page.data) ?? [],
     currentSearch,
     setCurrentSearch,
+    hasNextPage,
+    loadMoreHandler,
+    isLoadingMore: isFetchingNextPage,
+    isLoading: isPending || (isFetching && !isFetchingNextPage),
+    error,
   };
 }

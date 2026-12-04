@@ -34,9 +34,12 @@ export default function useRemoteQueue() {
           break;
 
         case "video-error":
+          setHasError(true);
+
+          break;
         case "skipped-video":
         case "watched-in-yt":
-          setHasError(true);
+          setHasError(false);
 
           break;
       }

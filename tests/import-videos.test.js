@@ -60,7 +60,7 @@ test("moves MP4 files into downloads with an empty channel name", async () => {
     assert.deepEqual(manager.getVideos(), [
       {
         id: "IMPabcdefghijk",
-        channelName: "",
+        channelTitle: "",
         title: "Song",
       },
     ]);

@@ -92,7 +92,7 @@ test("Can sort downloaded videos by title and creation date", async () => {
         await fs.stat(
           path.join(
             DOWNLOAD_DIR,
-            [video.title, video.id, video.channelName]
+            [video.title, video.id, video.channelTitle]
               .join(VIDEO_FILENAME_DELIMITER)
               .concat(".mp4"),
           ),
@@ -144,7 +144,7 @@ test("Can get video by ID", async () => {
     .getVideos({ perPage: Number.MAX_SAFE_INTEGER })
     .find(({ id }) => id === testId);
   assert.ok(scannedVideo);
-  const fileName = [video.title, video.id, video.channelName]
+  const fileName = [video.title, video.id, video.channelTitle]
     .join(VIDEO_FILENAME_DELIMITER)
     .concat(".mp4");
   const filePath = new URL(
@@ -157,7 +157,7 @@ test("Can get video by ID", async () => {
 
   assert.deepEqual(video, {
     id: testId,
-    channelName: scannedVideo.channelName,
+    channelTitle: scannedVideo.channelTitle,
     title: scannedVideo.title,
     filePath,
     createdAt,

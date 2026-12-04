@@ -68,9 +68,7 @@ export default function Remote() {
       value={{ faves, addFave, isInFaves, removeFromFaves }}
     >
       <div className="mb-13 pt-2">
-        {!noDownloads && (
-          <RemoteSongBook isActive={currentView === "Song Book"} />
-        )}
+        <RemoteSongBook isActive={currentView === "Songs"} />
         <RemoteSearch isActive={currentView === "Search"} />
         <RemoteQueue isActive={currentView === "Queue"} />
         <RemoteFaves isActive={currentView === "Faves"} />

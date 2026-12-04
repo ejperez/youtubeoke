@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import {
   MdDownload,
   MdDownloadDone,
@@ -15,7 +15,8 @@ import { emitEvent } from "../util/socket";
 import SparkleButton from "./SparkleButton";
 
 function SearchListItemOptions({ video }) {
-  const { download, latestDownloadedId, latestFailedId } = useRemoteDownloads();
+  const { download, downloadError, latestDownloadedId, latestFailedId } =
+    useRemoteDownloads();
 
   const [isClicked, setIsClicked] = useState(false);
 
@@ -29,7 +30,11 @@ function SearchListItemOptions({ video }) {
     if (video.isDownloaded) {
       emitEvent("request-add-to-queue", { video });
     } else {
-      await download(video.id, addToQueue);
+      try {
+        await download(video.id, addToQueue);
+      } catch {
+        return;
+      }
     }
 
     setIsClicked(true);
@@ -37,6 +42,9 @@ function SearchListItemOptions({ video }) {
 
   return (
     <div className="flex justify-end items-center grow">
+      {downloadError && (
+        <ErrorComponent className="mt-2" message={downloadError} />
+      )}
       {video.isDownloaded && isClicked ? (
         <div className="flex items-center justify-center size-12">
           <MdOutlinePlaylistAddCheck size={30} color="green" />
@@ -86,8 +94,7 @@ function SearchListingItemNoDownloadOptions({ video }) {
           emitEvent("add-to-queue", {
             video: {
               id: video.id,
-              isYT: true,
-              channelName: video.channel,
+              channelTitle: video.channelTitle,
               title: video.title,
             },
           });
@@ -99,22 +106,26 @@ function SearchListingItemNoDownloadOptions({ video }) {
   );
 }
 
-function SearchForm({ setSearchTerm }) {
+function SearchForm({ setSearchTerm, searchInputRef }) {
   const handleSubmit = (e) => {
     e.preventDefault();
     const formData = new FormData(e.currentTarget);
     const data = Object.fromEntries(formData.entries());
 
-    setSearchTerm(data.search === "" ? "karaoke" : data.search + " karaoke");
+    setSearchTerm(data.search === "" ? "" : data.search + " karaoke");
   };
 
   return (
-    <form onSubmit={handleSubmit} className="w-full">
+    <form
+      onSubmit={handleSubmit}
+      className="w-full fixed bottom-14 left-0 p-2 z-2"
+    >
       <input
         name="search"
-        className="bg-white text-black w-full rounded-2xl p-2"
+        ref={searchInputRef}
+        className="bg-white text-black w-full rounded-2xl p-2 outline-none"
         type="search"
-        placeholder="Search title, artist or channel name"
+        placeholder="Search title, artist or channel name..."
       />
     </form>
   );
@@ -122,6 +133,7 @@ function SearchForm({ setSearchTerm }) {
 
 export default function RemoteSearch({ isActive }) {
   const { noDownloads } = useRuntimeConfig();
+  const searchInputRef = useRef(null);
   const {
     items,
     hasNextPage,
@@ -133,22 +145,32 @@ export default function RemoteSearch({ isActive }) {
     loadMoreHandler,
   } = useRemoteSearch();
 
+  useEffect(() => {
+    if (
+      isActive &&
+      searchInputRef.current &&
+      searchInputRef.current.value === ""
+    ) {
+      searchInputRef.current.focus?.();
+    }
+  }, [isActive]);
+
   return (
-    <div className={`px-2 ${isActive ? "" : "hidden"}`}>
-      <SearchForm {...{ setSearchTerm }} />
+    <div
+      className={`px-2 mb-27 ${isActive ? "" : "hidden"} ${searchTerm === "" ? "absolute inset-0 place-self-center w-full" : ""}`}
+    >
+      <SearchForm searchInputRef={searchInputRef} {...{ setSearchTerm }} />
       <div className="mt-2">
-        {items.length === 0 && !isLoadingMore && !isLoadingSearch ? (
+        {searchTerm === "" ? (
+          <></>
+        ) : items.length === 0 && error ? (
+          <ErrorComponent className="mt-2" message={error} />
+        ) : items.length === 0 && !isLoadingMore && !isLoadingSearch ? (
           <div className="pb-2 text-sm font-bold text-center">NO RESULTS</div>
         ) : isLoadingSearch ? (
           <div className="my-2 h-10">Loading results...</div>
         ) : (
           <>
-            <div className="pb-2 text-sm font-bold text-center">
-              {searchTerm === "karaoke"
-                ? "RECOMMENDED SONGS"
-                : `SEARCH RESULTS FOR "${searchTerm.replace(" karaoke", "")}"`}
-            </div>
-
             <SearchList
               items={items.filter(
                 (obj, index, self) =>
