@@ -7,9 +7,11 @@ import useRemoteSongBook from "../hooks/useRemoteSongBook";
 import SongList from "./SongList";
 import { emitEvent } from "../util/socket";
 import ErrorComponent from "./ErrorComponent";
+import useRuntimeConfig from "../util/useRuntimeConfig";
 
 function SongListItemOptions({ video }) {
   const [isClicked, setIsClicked] = useState(false);
+  const { noDownloads } = useRuntimeConfig();
 
   return (
     <div className="flex justify-end items-center grow">
@@ -24,7 +26,9 @@ function SongListItemOptions({ video }) {
           <MdOutlinePlaylistAdd
             size={30}
             onClick={() => {
-              emitEvent("request-add-to-queue", { video });
+              emitEvent(noDownloads ? "add-to-queue" : "request-add-to-queue", {
+                video,
+              });
               setIsClicked(true);
             }}
           />

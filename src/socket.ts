@@ -1,5 +1,7 @@
 import type { Server } from "socket.io";
 import type VideoFileManager from "./VideoFileManager.js";
+import { addToCache } from "./lib/supabase.js";
+import { type VideoFile } from "./VideoFileManager.js";
 
 const registerSocketHandlers = (
   io: Server,
@@ -10,7 +12,10 @@ const registerSocketHandlers = (
 
     socket.on("join-room", async ({ roomId }, callback) => {
       if (typeof roomId !== "string" || !/^\d{8}$/.test(roomId)) {
-        callback?.({ ok: false, error: "A valid eight-digit room is required." });
+        callback?.({
+          ok: false,
+          error: "A valid eight-digit room is required.",
+        });
         return;
       }
 
@@ -31,6 +36,12 @@ const registerSocketHandlers = (
       socket.to(roomId).emit("sync-event", data);
 
       switch (data.action) {
+        case "add-to-queue":
+          addToCache(
+            data.payload.video.id as string,
+            data.payload.video as VideoFile,
+          );
+          break;
         case "request-add-to-queue":
           const video = videoFileManager.getVideo(data.payload.video.id);
 

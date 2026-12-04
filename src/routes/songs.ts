@@ -4,9 +4,7 @@ import VideoFileManager, {
   type VideoFile,
 } from "../VideoFileManager.js";
 import { NO_DOWNLOADS } from "../config.js";
-import { supabase } from "../lib/supabase.js";
-
-const CACHE_TABLE = "youtubeoke_cache";
+import { searchCache } from "../lib/supabase.js";
 
 interface SongResponse {
   data: VideoFile[];
@@ -26,25 +24,19 @@ function createSongsRouter(videoFileManager: VideoFileManager) {
     if (NO_DOWNLOADS) {
       const from = (currentPage - 1) * perPage;
       const to = from + perPage - 1;
-
-      const { data, error, count } = await supabase
-        .from(CACHE_TABLE)
-        .select()
-        .or(
-          `data->>title.ilike.%${search}%,data->>channelTitle.ilike.%${search}%`,
-        )
-        .order("data->>title", { ascending: true })
-        .range(from, to);
+      const { data, error, count } = await searchCache(search, from, to);
 
       if (error) {
         res.json({ error: error });
       } else {
         responseData = {
-          data: data.map((item) => ({
-            id: item.id,
-            title: item.data.title,
-            channelTitle: item.data.channelTitle,
-          })),
+          data: data
+            ? data.map((item) => ({
+                id: item.id,
+                title: item.data.title,
+                channelTitle: item.data.channelTitle,
+              }))
+            : [],
           max_pages: Math.ceil(count ?? 0 / perPage),
         };
       }
