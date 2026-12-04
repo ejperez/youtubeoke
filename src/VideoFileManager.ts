@@ -6,7 +6,7 @@ export type VideoSortOrder = "title" | "createdAt";
 
 export type VideoFile = {
   id: string;
-  channelName: string;
+  channelTitle: string;
   title: string;
 };
 
@@ -61,9 +61,9 @@ class VideoFileManager {
         const createdAtDifference = b.createdAt - a.createdAt;
         return createdAtDifference || compareVideoTitles(a, b);
       })
-      .map(({ id, channelName, title }) => ({
+      .map(({ id, channelTitle, title }) => ({
         id,
-        channelName,
+        channelTitle,
         title,
       }));
 
@@ -72,7 +72,7 @@ class VideoFileManager {
       videos = videos.filter(
         (video) =>
           video.title.toLowerCase().includes(searchTerm) ||
-          video.channelName.toLocaleLowerCase().includes(searchTerm),
+          video.channelTitle.toLocaleLowerCase().includes(searchTerm),
       );
     }
 
@@ -118,13 +118,13 @@ class VideoFileManager {
       ).toString();
 
       const fileStats = await stat(filePath);
-      const [title = "", id = "", channelName = ""] = file.name.split(
+      const [title = "", id = "", channelTitle = ""] = file.name.split(
         VIDEO_FILENAME_DELIMITER,
       );
 
       this.#videos.set(id, {
         id,
-        channelName: channelName.replace(".mp4", ""),
+        channelTitle: channelTitle.replace(".mp4", ""),
         title,
         filePath: videoUrl,
         createdAt: fileStats.birthtimeMs,

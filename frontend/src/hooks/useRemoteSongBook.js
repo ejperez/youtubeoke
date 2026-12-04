@@ -6,20 +6,18 @@ const PER_PAGE = 10;
 
 export default function useRemoteSongBook() {
   const [currentPage, setCurrentPage] = useState(1);
-  const [currentSort, setCurrentSort] = useState("createdAt");
   const [currentSearch, setCurrentSearch] = useState("");
   const [songs, setSongs] = useState([]);
   const [maxPages, setMaxPages] = useState(1);
 
   useEffect(() => {
     getSongs();
-  }, [currentPage, currentSearch, currentSort]);
+  }, [currentPage, currentSearch]);
 
   const getSongs = async () => {
     const paramsObj = {
       per_page: PER_PAGE,
       page: currentPage,
-      sort: currentSort,
       search: currentSearch,
     };
     const queryString = new URLSearchParams(paramsObj).toString();
@@ -36,8 +34,6 @@ export default function useRemoteSongBook() {
     maxPages,
     currentPage,
     setCurrentPage,
-    currentSort,
-    setCurrentSort,
     currentSearch,
     setCurrentSearch,
   };

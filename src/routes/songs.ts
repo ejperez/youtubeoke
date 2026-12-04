@@ -1,12 +1,21 @@
 import { Router, type Request, type Response } from "express";
-import VideoFileManager, { type VideoSortOrder } from "../VideoFileManager.js";
+import VideoFileManager, {
+  type VideoSortOrder,
+  type VideoFile,
+} from "../VideoFileManager.js";
 import { NO_DOWNLOADS } from "../config.js";
 import { supabase } from "../lib/supabase.js";
 
 const CACHE_TABLE = "youtubeoke_cache";
 
+interface SongResponse {
+  data: VideoFile[];
+  max_pages: number;
+}
+
 function createSongsRouter(videoFileManager: VideoFileManager) {
   const router = Router();
+  let responseData: SongResponse | null = null;
 
   router.get("/", async (req: Request, res: Response) => {
     const search = req.query.search as string;
@@ -30,26 +39,31 @@ function createSongsRouter(videoFileManager: VideoFileManager) {
       if (error) {
         res.json({ error: error });
       } else {
-        res.json({
-          data: data,
+        responseData = {
+          data: data.map((item) => ({
+            id: item.id,
+            title: item.data.title,
+            channelTitle: item.data.channelTitle,
+          })),
           max_pages: Math.ceil(count ?? 0 / perPage),
-        });
+        };
       }
+    } else {
+      await videoFileManager.ready;
+      const results = videoFileManager.getVideos({
+        perPage,
+        currentPage,
+        search,
+        sortBy,
+      });
 
-      return;
+      responseData = {
+        data: results,
+        max_pages: Math.ceil(videoFileManager.getVideosMatchCount() / perPage),
+      };
     }
 
-    await videoFileManager.ready;
-    const results = videoFileManager.getVideos({
-      perPage,
-      currentPage,
-      search,
-      sortBy,
-    });
-    return res.send({
-      data: results,
-      max_pages: Math.ceil(videoFileManager.getVideosMatchCount() / perPage),
-    });
+    res.json(responseData);
   });
 
   return router;

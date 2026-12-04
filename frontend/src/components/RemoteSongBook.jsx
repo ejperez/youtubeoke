@@ -113,8 +113,6 @@ export default function RemoteSongBook({ isActive }) {
     setCurrentPage,
     currentSearch,
     setCurrentSearch,
-    currentSort,
-    setCurrentSort,
   } = useRemoteSongBook();
 
   return (
@@ -129,11 +127,18 @@ export default function RemoteSongBook({ isActive }) {
           }}
         />
       </div>
-      <SongList
-        items={songs}
-        OptionsElement={SongListItemOptions}
-        emptyMessage="No downloaded songs yet"
-      />
+
+      {(currentSearch !== "" && songs.length === 0) || songs.length ? (
+        <SongList
+          items={songs}
+          OptionsElement={SongListItemOptions}
+          emptyMessage="No results"
+        />
+      ) : (
+        <div className="absolute inset-0 place-self-center">
+          No songs in the library yet
+        </div>
+      )}
       <Pagination {...{ getSongs, currentPage, setCurrentPage, maxPages }} />
     </div>
   );
