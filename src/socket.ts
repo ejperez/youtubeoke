@@ -1,6 +1,6 @@
 import type { Server } from "socket.io";
 import type VideoFileManager from "./VideoFileManager.js";
-import { addToCache } from "./lib/supabase.js";
+import { addToCache } from "./services/supabase.js";
 import { type VideoFile } from "./VideoFileManager.js";
 
 const registerSocketHandlers = (

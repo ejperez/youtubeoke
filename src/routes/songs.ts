@@ -4,7 +4,7 @@ import VideoFileManager, {
   type VideoFile,
 } from "../VideoFileManager.js";
 import { NO_DOWNLOADS } from "../config.js";
-import { searchCache } from "../lib/supabase.js";
+import { searchCache } from "../services/supabase.js";
 
 interface SongResponse {
   data: VideoFile[];
