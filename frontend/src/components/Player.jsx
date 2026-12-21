@@ -26,10 +26,10 @@ export default function Player() {
     queue,
     videoPlayerRef,
     isShowingScore,
-    hasError,
+    errorCode,
     playNextInQueue,
     setIsShowingScore,
-    setHasError,
+    setErrorCode,
     handleSkip,
     handleWatchInYT,
     broadcastPlayerStatus,
@@ -50,11 +50,12 @@ export default function Player() {
             remoteLink={remoteUrl}
           />
 
-          {hasError ? (
+          {errorCode !== null ? (
             <PlayerError
               video={currentVideo}
               onSkip={handleSkip}
               onWatchInYT={handleWatchInYT}
+              errorCode={errorCode}
             />
           ) : (
             <div className="flex-1 overflow-hidden">
@@ -63,7 +64,7 @@ export default function Player() {
                   currentVideo,
                   videoPlayerRef,
                   setIsShowingScore,
-                  setHasError,
+                  setErrorCode,
                   broadcastPlayerStatus,
                 }}
               />

@@ -18,7 +18,7 @@ export default function usePlayer(roomId) {
 
     return JSON.parse(rawValue);
   });
-  const [hasError, setHasError] = useState(false);
+  const [errorCode, setErrorCode] = useState(null);
   const [isShowingScore, setIsShowingScore] = useState(false);
   const setQueue = useCallback((nextQueue) => {
     setQueueState((currentQueue) => {
@@ -55,10 +55,10 @@ export default function usePlayer(roomId) {
   }, [queue, currentVideo]);
 
   useEffect(() => {
-    if (hasError) {
-      emitEvent("video-error");
+    if (errorCode !== null) {
+      emitEvent("video-error", { errorCode: errorCode });
     }
-  }, [hasError]);
+  }, [errorCode]);
 
   const broadcastQueue = () => {
     if (!roomJoinedRef.current) return;
@@ -152,11 +152,11 @@ export default function usePlayer(roomId) {
           broadcastPlayerStatus();
           break;
         case "skip-video":
-          setHasError(false);
+          setErrorCode(null);
           playNextInQueue();
           break;
         case "watch-in-yt":
-          setHasError(false);
+          setErrorCode(null);
           handleWatchInYT();
           break;
       }
@@ -192,7 +192,7 @@ export default function usePlayer(roomId) {
   const handleSkip = () => {
     emitEvent("skipped-video");
     playNextInQueue();
-    setHasError(false);
+    setErrorCode(null);
   };
 
   const handleWatchInYT = () => {
@@ -207,10 +207,10 @@ export default function usePlayer(roomId) {
     queue,
     videoPlayerRef,
     isShowingScore,
-    hasError,
+    errorCode,
     setIsShowingScore,
     playNextInQueue,
-    setHasError,
+    setErrorCode,
     handleSkip,
     handleWatchInYT,
     broadcastPlayerStatus,

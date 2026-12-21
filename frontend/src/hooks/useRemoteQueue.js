@@ -6,14 +6,14 @@ export default function useRemoteQueue() {
   const [isQueueLoading, setIsQueueLoading] = useState(true);
   const [currentVideo, setCurrentVideo] = useState(null);
   const [playerIsPlaying, setPlayerIsPlaying] = useState(null);
-  const [hasError, setHasError] = useState(false);
+  const [errorCode, setErrorCode] = useState(null);
 
   const handleSkip = () => {
-    setHasError(false);
+    setErrorCode(null);
     emitEvent("skip-video");
   };
   const handlePlayInYT = () => {
-    setHasError(false);
+    setErrorCode(null);
     emitEvent("watch-in-yt");
   };
 
@@ -34,12 +34,12 @@ export default function useRemoteQueue() {
           break;
 
         case "video-error":
-          setHasError(true);
+          setErrorCode(data.payload.errorCode);
 
           break;
         case "skipped-video":
         case "watched-in-yt":
-          setHasError(false);
+          setErrorCode(null);
 
           break;
       }
@@ -59,7 +59,7 @@ export default function useRemoteQueue() {
     currentVideo,
     playerIsPlaying,
     isQueueLoading,
-    hasError,
+    errorCode,
     handleSkip,
     handlePlayInYT,
   };

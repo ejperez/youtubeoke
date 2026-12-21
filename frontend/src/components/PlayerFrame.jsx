@@ -4,7 +4,7 @@ import useRuntimeConfig from "../util/useRuntimeConfig";
 function YTPlayer({
   videoPlayerRef,
   currentVideo,
-  setHasError,
+  setErrorCode,
   broadcastPlayerStatus,
   setIsShowingScore,
 }) {
@@ -46,8 +46,8 @@ function YTPlayer({
           event.target.unloadModule("cc");
         }
       }}
-      onError={() => {
-        setHasError(true);
+      onError={(e) => {
+        setErrorCode(e.data);
       }}
       onReady={(e) => {
         videoPlayerRef.current = e.target;
@@ -64,7 +64,7 @@ export default function PlayerFrame({
   currentVideo,
   videoPlayerRef,
   setIsShowingScore,
-  setHasError,
+  setErrorCode,
   broadcastPlayerStatus,
 }) {
   const { noDownloads } = useRuntimeConfig();
@@ -74,7 +74,7 @@ export default function PlayerFrame({
       <YTPlayer
         {...{
           currentVideo,
-          setHasError,
+          setErrorCode,
           broadcastPlayerStatus,
           videoPlayerRef,
           setIsShowingScore,

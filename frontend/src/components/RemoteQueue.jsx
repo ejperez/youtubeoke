@@ -108,7 +108,7 @@ export default function RemoteQueue({ isActive }) {
     currentVideo,
     playerIsPlaying,
     isQueueLoading,
-    hasError,
+    errorCode,
     handleSkip,
     handlePlayInYT,
   } = useRemoteQueue();
@@ -116,11 +116,12 @@ export default function RemoteQueue({ isActive }) {
   return (
     <QueueContext.Provider value={{ playerIsPlaying }}>
       <div className={`px-2 text-center ${isActive ? "" : "hidden"}`}>
-        {hasError ? (
+        {errorCode !== null ? (
           <RemoteError
             onSkip={handleSkip}
             video={currentVideo}
             onPlayInYT={handlePlayInYT}
+            errorCode={errorCode}
           />
         ) : (
           <>
