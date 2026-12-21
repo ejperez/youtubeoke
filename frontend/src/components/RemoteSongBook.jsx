@@ -74,7 +74,9 @@ export default function RemoteSongBook({ isActive }) {
   } = useRemoteSongBook();
 
   return (
-    <div className={`flex flex-col gap-2 px-2 ${isActive ? "" : "hidden"}`}>
+    <div
+      className={`mb-27 flex flex-col gap-2 px-2 ${isActive ? "" : "hidden"}`}
+    >
       <div className="flex gap-2">
         <SearchForm {...{ setCurrentSearch }} />
       </div>
@@ -96,7 +98,7 @@ export default function RemoteSongBook({ isActive }) {
           No songs in the library yet
         </div>
       )}
-      {hasNextPage && !isLoadingMore && (
+      {!isLoading && hasNextPage && !isLoadingMore && (
         <button
           className="w-full p-2 bg-black/60 my-2 rounded-2xl"
           type="button"
