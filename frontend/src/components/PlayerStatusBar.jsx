@@ -7,10 +7,14 @@ export default function PlayerStatusBar({ currentVideo, queue, remoteLink }) {
     <div className="flex z-50 gap-1 justify-between p-1 w-full text-sm bg-black items-center font-heading shrink-0">
       <div className="flex w-full min-w-0 grow gap-1">
         {currentVideo && (
-          <div className="truncate text-green-500">{currentVideo.title}</div>
+          <div className="truncate text-green-500">
+            NOW PLAYING: {currentVideo.title}
+          </div>
         )}
         {queue[0] && (
-          <div className="truncate text-yellow-500">{queue[0].title}</div>
+          <div className="truncate text-yellow-500">
+            NEXT SONG: {queue[0].title}
+          </div>
         )}
       </div>
       {queue.length > 1 && (

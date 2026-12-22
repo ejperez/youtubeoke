@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 
 function getKaraokeResult() {
-  const min = 55;
+  const min = 50;
   const max = 100;
   const score = Math.floor(Math.random() * (max - min + 1)) + min;
 
@@ -37,7 +37,7 @@ export default function PlayerScore({ callback }) {
   const result = getKaraokeResult();
 
   useEffect(() => {
-    const duration = 1000;
+    const duration = 500;
     const intervalTime = 80;
     const startTime = Date.now();
 
@@ -52,9 +52,11 @@ export default function PlayerScore({ callback }) {
 
         audio.volume = 0.5;
         audio.play();
+        audio.addEventListener("ended", () => {
+          callback?.();
+        });
 
         clearInterval(timer);
-        setTimeout(callback, 10000);
       }
     }, intervalTime);
   }, []);
@@ -63,7 +65,7 @@ export default function PlayerScore({ callback }) {
     <div className="flex justify-center h-full bg-[url(bg-landscape.png)] bg-cover">
       <div className="flex justify-center items-center flex-col">
         <div className="font-heading text-[200px] leading-48 z-1">{score}</div>
-        {message && <div className="z-1 text-2xl">{message}</div>}
+        <div className="z-1 text-2xl">{message}&nbsp;</div>
       </div>
     </div>
   );
