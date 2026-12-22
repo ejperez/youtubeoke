@@ -41,7 +41,7 @@ function SearchListItemOptions({ video }) {
   };
 
   return (
-    <div className="flex justify-end items-center grow">
+    <div className="flex items-center justify-end grow">
       {downloadError && (
         <ErrorComponent className="mt-2" message={downloadError} />
       )}
@@ -88,7 +88,7 @@ function SearchListItemOptions({ video }) {
 
 function SearchListingItemNoDownloadOptions({ video }) {
   return (
-    <div className="flex justify-end items-center grow">
+    <div className="flex items-center justify-end grow">
       <SparkleButton
         onClick={() => {
           emitEvent("add-to-queue", {
@@ -118,16 +118,47 @@ function SearchForm({ setSearchTerm, searchInputRef }) {
   return (
     <form
       onSubmit={handleSubmit}
-      className="w-full fixed bottom-14 left-0 p-2 z-2"
+      className="fixed left-0 w-full p-2 bottom-14 z-2"
     >
       <input
         name="search"
         ref={searchInputRef}
-        className="bg-white text-black w-full rounded-2xl p-2 outline-none"
+        className="w-full p-2 text-black bg-white outline-none rounded-2xl"
         type="search"
         placeholder="Search title, artist or channel name..."
       />
     </form>
+  );
+}
+
+function RecommendedChannels({ onClick, input }) {
+  const { recommendedChannels: recommendedChannelsRaw } = useRuntimeConfig();
+  const recommendedChannels = recommendedChannelsRaw
+    .split(",")
+    .sort((a, b) => a.localeCompare(b));
+
+  return (
+    recommendedChannels.length > 0 && (
+      <div>
+        <p className="mb-4 font-bold text-center text-lg/loose">
+          Recommended Channels 🎤
+        </p>
+        <div className="grid grid-cols-2 gap-3">
+          {recommendedChannels.map((channel) => (
+            <button
+              type="button"
+              className="p-2 truncate border-b rounded-2xl bg-black/60 border-white/50"
+              onClick={() => {
+                onClick(channel);
+                input.value = channel;
+              }}
+            >
+              {channel}
+            </button>
+          ))}
+        </div>
+      </div>
+    )
   );
 }
 
@@ -155,20 +186,30 @@ export default function RemoteSearch({ isActive }) {
     }
   }, [isActive]);
 
+  useEffect(() => {
+    window.scrollTo({
+      top: 0,
+      behavior: "instant",
+    });
+  }, [searchTerm]);
+
   return (
-    <div
-      className={`px-2 mb-27 ${isActive ? "" : "hidden"} ${searchTerm === "" ? "absolute inset-0 place-self-center w-full" : ""}`}
-    >
+    <div className={`px-2 mb-27 ${isActive ? "" : "hidden"}`}>
       <SearchForm searchInputRef={searchInputRef} {...{ setSearchTerm }} />
       <div className="mt-2">
         {searchTerm === "" ? (
-          <></>
+          <div>
+            <RecommendedChannels
+              onClick={setSearchTerm}
+              input={searchInputRef.current}
+            />
+          </div>
         ) : items.length === 0 && error ? (
           <ErrorComponent className="mt-2" message={error} />
         ) : items.length === 0 && !isLoadingMore && !isLoadingSearch ? (
           <div className="pb-2 text-sm font-bold text-center">NO RESULTS</div>
         ) : isLoadingSearch ? (
-          <div className="my-2 h-10">Loading results...</div>
+          <div className="h-10 my-2">Loading results...</div>
         ) : (
           <>
             <SearchList
@@ -185,7 +226,7 @@ export default function RemoteSearch({ isActive }) {
 
             {hasNextPage && !isLoadingMore && (
               <button
-                className="w-full p-2 bg-black/60 my-2 rounded-2xl"
+                className="w-full p-2 my-2 bg-black/60 rounded-2xl"
                 type="button"
                 onClick={loadMoreHandler}
                 disabled={isLoadingMore}
@@ -194,7 +235,7 @@ export default function RemoteSearch({ isActive }) {
               </button>
             )}
 
-            {isLoadingMore && <div className="my-2 h-10">Loading more...</div>}
+            {isLoadingMore && <div className="h-10 my-2">Loading more...</div>}
 
             {error && <ErrorComponent className="mt-2" message={error} />}
           </>

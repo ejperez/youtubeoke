@@ -4,7 +4,12 @@ import { RuntimeConfigContext } from "./runtimeConfigContext";
 import { fetchJson } from "./api";
 
 export function RuntimeConfigProvider({ children }) {
-  const { data: config, error, isPending, refetch } = useQuery({
+  const {
+    data: config,
+    error,
+    isPending,
+    refetch,
+  } = useQuery({
     queryKey: ["runtimeConfig"],
     queryFn: async ({ signal }) => {
       const data = await fetchJson(
@@ -15,7 +20,10 @@ export function RuntimeConfigProvider({ children }) {
       if (typeof data.noDownloads !== "boolean") {
         throw new Error("The server returned invalid runtime configuration.");
       }
-      return { noDownloads: data.noDownloads };
+      return {
+        noDownloads: data.noDownloads,
+        recommendedChannels: data.recommendedChannels,
+      };
     },
     retry: false,
   });
