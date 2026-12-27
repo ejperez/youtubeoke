@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { cn } from "../util/util";
 
 const COLORS = ["#FFD700", "#FF6B6B", "#4ECDC4", "#A78BFA", "#F472B6"];
 
@@ -54,12 +55,17 @@ export default function SparkleButton({
   return (
     <button
       onClick={handleClick}
-      className={`relative flex items-center justify-center size-12`}
+      className={cn(
+        "relative flex items-center justify-center size-12 border border-white rounded-lg transform-all text-white duration-100 ease-in-out",
+        {
+          "bg-white text-black": isClicked,
+        },
+      )}
     >
-      {isClicked ? onClickChildren : children}
+      {isClicked && onClickChildren ? onClickChildren : children}
 
       {/* Sparkle Overlay (no overflow-hidden so sparks burst outside button edges) */}
-      <span className="pointer-events-none absolute inset-0">
+      <span className="absolute inset-0 pointer-events-none">
         {sparkles.map((sparkle) => (
           <svg
             key={sparkle.id}
@@ -73,7 +79,7 @@ export default function SparkleButton({
               "--tx": sparkle.tx,
               "--ty": sparkle.ty,
             }}
-            className="animate-sparkle absolute"
+            className="absolute animate-sparkle"
           >
             {/* 4-point star SVG path */}
             <path d="M12 0L14.59 9.41L24 12L14.59 14.59L12 24L9.41 14.59L0 12L9.41 9.41L12 0Z" />

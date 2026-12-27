@@ -19,7 +19,7 @@ function QueueListItemOptions({ video }) {
   const { addFave } = useContext(RemoteContext);
 
   return (
-    <div className="flex justify-end items-center grow">
+    <div className="flex items-center justify-end grow">
       <SparkleButton
         onClick={() => {
           addFave(video);
@@ -29,7 +29,7 @@ function QueueListItemOptions({ video }) {
       />
       <button
         type="button"
-        className="flex justify-center items-center size-12"
+        className="flex items-center justify-center size-12"
       >
         <MdOutlinePlayArrow
           size={30}
@@ -41,7 +41,7 @@ function QueueListItemOptions({ video }) {
       </button>
       <button
         type="button"
-        className="flex justify-center items-center size-12"
+        className="flex items-center justify-center size-12"
       >
         <MdOutlinePlaylistRemove
           size={30}
@@ -59,45 +59,35 @@ function CurrentVideoListItemOptions({ video }) {
   const { addFave } = useContext(RemoteContext);
 
   return (
-    <div className="flex justify-end items-center grow">
+    <div className="flex items-center justify-end gap-1 grow">
       <SparkleButton
         onClick={() => {
           addFave(video);
         }}
         children={<FaHeart size={18} />}
-        onClickChildren={<FaHeart size={18} color="green" />}
       />
-      <button
-        type="button"
-        className="flex justify-center items-center size-12"
-      >
-        {playerIsPlaying ? (
-          <MdOutlinePause
-            size={30}
-            onClick={() => {
-              emitEvent("pause-current-video", { video });
-            }}
-          />
-        ) : (
-          <MdOutlinePlayArrow
-            size={30}
-            onClick={() => {
-              emitEvent("play-current-video", { video });
-            }}
-          />
-        )}
-      </button>
-      <button
-        type="button"
-        className="flex justify-center items-center size-12"
-      >
-        <MdOutlineRestartAlt
-          size={30}
-          onClick={() => {
-            emitEvent("restart-current-video", { video });
-          }}
-        />
-      </button>
+      <SparkleButton
+        onClick={() => {
+          if (playerIsPlaying) {
+            emitEvent("pause-current-video", { video });
+          } else {
+            emitEvent("play-current-video", { video });
+          }
+        }}
+        children={
+          playerIsPlaying ? (
+            <MdOutlinePause size={30} />
+          ) : (
+            <MdOutlinePlayArrow size={30} />
+          )
+        }
+      />
+      <SparkleButton
+        onClick={() => {
+          emitEvent("restart-current-video", { video });
+        }}
+        children={<MdOutlineRestartAlt size={28} />}
+      ></SparkleButton>
     </div>
   );
 }
@@ -130,7 +120,7 @@ export default function RemoteQueue({ isActive }) {
                 <div className="pb-2 text-sm font-bold">NOW PLAYING</div>
 
                 {isQueueLoading ? (
-                  <div className="my-2 h-10">Loading queue...</div>
+                  <div className="h-10 my-2">Loading queue...</div>
                 ) : (
                   <SongList
                     items={currentVideo ? [currentVideo] : null}
@@ -139,10 +129,10 @@ export default function RemoteQueue({ isActive }) {
                   />
                 )}
 
-                <div className="pb-2 pt-4 text-sm font-bold">IN QUEUE</div>
+                <div className="pt-4 pb-2 text-sm font-bold">IN QUEUE</div>
 
                 {isQueueLoading ? (
-                  <div className="my-2 h-10">Loading queue...</div>
+                  <div className="h-10 my-2">Loading queue...</div>
                 ) : (
                   <SongList
                     items={currentQueue}

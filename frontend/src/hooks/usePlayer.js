@@ -72,7 +72,7 @@ export default function usePlayer(roomId) {
   const isVideoPlayerPlaying = () => {
     if (noDownloads) {
       return (
-        videoPlayerRef.current.getPlayerState() ===
+        videoPlayerRef?.current.getPlayerState?.() ===
         window.YT.PlayerState.PLAYING
       );
     }

@@ -72,7 +72,7 @@ export default function Remote() {
     <RemoteContext.Provider
       value={{ faves, addFave, isInFaves, removeFromFaves }}
     >
-      <div className="mb-13 pt-2">
+      <div className="mb-13">
         <RemoteSongBook isActive={currentView === "Songs"} />
         <RemoteSearch isActive={currentView === "Search"} />
         <RemoteQueue isActive={currentView === "Queue"} />

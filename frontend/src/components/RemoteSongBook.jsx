@@ -8,23 +8,24 @@ import SongList from "./SongList";
 import { emitEvent } from "../util/socket";
 import ErrorComponent from "./ErrorComponent";
 import useRuntimeConfig from "../util/useRuntimeConfig";
+import SparkleButton from "./SparkleButton";
 
 function SongListItemOptions({ video }) {
   const [isClicked, setIsClicked] = useState(false);
   const { noDownloads } = useRuntimeConfig();
 
   return (
-    <div className="flex justify-end items-center grow">
-      <button
-        type="button"
-        disabled={isClicked}
-        className="flex items-center justify-center size-12"
-      >
-        {isClicked ? (
-          <MdOutlinePlaylistAddCheck className="w-10" size={30} color="green" />
-        ) : (
+    <div className="flex items-center justify-end grow">
+      <SparkleButton
+        onClick={() => {
+          emitEvent(noDownloads ? "add-to-queue" : "request-add-to-queue", {
+            video,
+          });
+          setIsClicked(true);
+        }}
+        children={
           <MdOutlinePlaylistAdd
-            size={30}
+            size={28}
             onClick={() => {
               emitEvent(noDownloads ? "add-to-queue" : "request-add-to-queue", {
                 video,
@@ -32,8 +33,11 @@ function SongListItemOptions({ video }) {
               setIsClicked(true);
             }}
           />
-        )}
-      </button>
+        }
+        onClickChildren={
+          <MdOutlinePlaylistAddCheck className="w-10" size={28} color="green" />
+        }
+      />
     </div>
   );
 }
@@ -49,11 +53,11 @@ function SearchForm({ setCurrentSearch }) {
   return (
     <form
       onSubmit={handleSubmit}
-      className="w-full fixed bottom-14 left-0 p-2 z-2"
+      className="fixed left-0 w-full p-2 bottom-14 z-2"
     >
       <input
         name="search"
-        className="bg-white text-black w-full rounded-2xl p-2 outline-none"
+        className="w-full p-2 text-black bg-white rounded-lg outline-none"
         type="search"
         placeholder="Search title, artist or channel name"
       />
@@ -74,9 +78,7 @@ export default function RemoteSongBook({ isActive }) {
   } = useRemoteSongBook();
 
   return (
-    <div
-      className={`mb-27 flex flex-col gap-2 px-2 ${isActive ? "" : "hidden"}`}
-    >
+    <div className={`flex flex-col ${isActive ? "" : "hidden"}`}>
       <div className="flex gap-2">
         <SearchForm {...{ setCurrentSearch }} />
       </div>
@@ -84,7 +86,7 @@ export default function RemoteSongBook({ isActive }) {
       {error && songs.length === 0 ? (
         <ErrorComponent className="mt-2" message={error.message} />
       ) : isLoading ? (
-        <div className="my-2 h-10" role="status">
+        <div className="h-10 my-2" role="status">
           Loading songs...
         </div>
       ) : (currentSearch !== "" && songs.length === 0) || songs.length ? (
@@ -98,23 +100,36 @@ export default function RemoteSongBook({ isActive }) {
           No songs in the library yet
         </div>
       )}
-      {!isLoading && hasNextPage && !isLoadingMore && (
-        <button
-          className="w-full p-2 bg-black/60 my-2 rounded-2xl"
-          type="button"
-          onClick={loadMoreHandler}
-        >
-          Load more
-        </button>
-      )}
-      {isLoadingMore && (
-        <div className="my-2 h-10" role="status">
-          Loading more...
+
+      <div className="mx-2 mt-2 mb-16">
+        <div class="flex flex-col gap-2">
+          <div className="flex items-center justify-center space-x-2">
+            <div className="w-3 h-3 bg-white rounded-full animate-pulse [animation-duration:800ms]"></div>
+            <div className="h-3 w-3 rounded-full bg-white animate-pulse [animation-delay:150ms] [animation-duration:800ms]"></div>
+            <div className="h-3 w-3 rounded-full bg-white animate-pulse [animation-delay:300ms] [animation-duration:800ms]"></div>
+          </div>
+          <p className="text-center">Loading songs...</p>
         </div>
-      )}
-      {error && songs.length > 0 && (
-        <ErrorComponent className="mt-2" message={error.message} />
-      )}
+
+        {!isLoading && hasNextPage && !isLoadingMore && (
+          <button
+            className="w-full p-2 border rounded-lg border-white/80 bg-black/60"
+            type="button"
+            onClick={loadMoreHandler}
+          >
+            Load more
+          </button>
+        )}
+
+        {isLoadingMore && (
+          <div className="h-10 my-2" role="status">
+            Loading more...
+          </div>
+        )}
+        {error && songs.length > 0 && (
+          <ErrorComponent className="mt-2" message={error.message} />
+        )}
+      </div>
     </div>
   );
 }

@@ -9,7 +9,7 @@ export default function SongList({
     return <div className="italic">{emptyMessage}</div>;
 
   return (
-    <ul className="flex flex-col gap-2 overflow-x-hidden">
+    <ul className="flex flex-col p-1 overflow-x-hidden divide-y divide-white/80 bg-black/50">
       {items.map((item) => (
         <SongListItem
           key={item.id + (item?.index || "")}

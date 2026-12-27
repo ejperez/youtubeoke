@@ -8,7 +8,7 @@ import {
 } from "react-icons/md";
 import useRemoteSearch from "../hooks/useRemoteSearch";
 import ErrorComponent from "./ErrorComponent";
-import SearchList from "./SearchList";
+import SongList from "./SongList";
 import useRemoteDownloads from "../hooks/useRemoteDownloads";
 import useRuntimeConfig from "../util/useRuntimeConfig";
 import { emitEvent } from "../util/socket";
@@ -100,7 +100,6 @@ function SearchListingItemNoDownloadOptions({ video }) {
           });
         }}
         children={<MdOutlinePlaylistAdd size={30} />}
-        onClickChildren={<MdOutlinePlaylistAddCheck size={32} color="green" />}
       />
     </div>
   );
@@ -146,6 +145,7 @@ function RecommendedChannels({ onClick, input }) {
         <div className="grid grid-cols-2 gap-3">
           {recommendedChannels.map((channel) => (
             <button
+              key={channel}
               type="button"
               className="p-2 truncate border-b rounded-2xl bg-black/60 border-white/50"
               onClick={() => {
@@ -212,7 +212,7 @@ export default function RemoteSearch({ isActive }) {
           <div className="h-10 my-2">Loading results...</div>
         ) : (
           <>
-            <SearchList
+            <SongList
               items={items.filter(
                 (obj, index, self) =>
                   index === self.findIndex((o) => o.id === obj.id),
