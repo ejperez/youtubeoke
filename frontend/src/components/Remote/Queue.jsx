@@ -12,44 +12,35 @@ import { createContext, useContext } from "react";
 import { RemoteContext } from "./Index";
 import Error from "./Error";
 import SparkleButton from "./SparkleButton";
+import EmptyMessage from "./EmptyMessage";
+import Loader from "./Loader";
 
 const QueueContext = createContext(null);
 
 function QueueListItemOptions({ video }) {
   const { addFave } = useContext(RemoteContext);
-
+  ``;
   return (
-    <div className="flex items-center justify-end grow">
+    <div className="flex items-center justify-end gap-1 grow">
       <SparkleButton
         onClick={() => {
           addFave(video);
         }}
-        children={<FaHeart size={18} />}
-        onClickChildren={<FaHeart size={18} color="green" />}
+        children={<FaHeart size={14} />}
       />
-      <button
-        type="button"
-        className="flex items-center justify-center size-12"
-      >
-        <MdOutlinePlayArrow
-          size={30}
-          onClick={() => {
-            emitEvent("play-video", { video });
-            emitEvent("remove-from-queue", { video });
-          }}
-        />
-      </button>
-      <button
-        type="button"
-        className="flex items-center justify-center size-12"
-      >
-        <MdOutlinePlaylistRemove
-          size={30}
-          onClick={() => {
-            emitEvent("remove-from-queue", { video });
-          }}
-        />
-      </button>
+      <SparkleButton
+        onClick={() => {
+          emitEvent("play-video", { video });
+          emitEvent("remove-from-queue", { video });
+        }}
+        children={<MdOutlinePlayArrow size={24} />}
+      />
+      <SparkleButton
+        onClick={() => {
+          emitEvent("remove-from-queue", { video });
+        }}
+        children={<MdOutlinePlaylistRemove size={24} />}
+      />
     </div>
   );
 }
@@ -64,7 +55,7 @@ function CurrentVideoListItemOptions({ video }) {
         onClick={() => {
           addFave(video);
         }}
-        children={<FaHeart size={18} />}
+        children={<FaHeart size={14} />}
       />
       <SparkleButton
         onClick={() => {
@@ -76,9 +67,9 @@ function CurrentVideoListItemOptions({ video }) {
         }}
         children={
           playerIsPlaying ? (
-            <MdOutlinePause size={30} />
+            <MdOutlinePause size={20} />
           ) : (
-            <MdOutlinePlayArrow size={30} />
+            <MdOutlinePlayArrow size={20} />
           )
         }
       />
@@ -86,7 +77,7 @@ function CurrentVideoListItemOptions({ video }) {
         onClick={() => {
           emitEvent("restart-current-video", { video });
         }}
-        children={<MdOutlineRestartAlt size={28} />}
+        children={<MdOutlineRestartAlt size={20} />}
       ></SparkleButton>
     </div>
   );
@@ -105,7 +96,7 @@ export default function Queue({ isActive }) {
 
   return (
     <QueueContext.Provider value={{ playerIsPlaying }}>
-      <div className={`px-2 text-center ${isActive ? "" : "hidden"}`}>
+      <div className={`mt-2 text-center ${isActive ? "" : "hidden"}`}>
         {errorCode !== null ? (
           <Error
             onSkip={handleSkip}
@@ -120,11 +111,12 @@ export default function Queue({ isActive }) {
                 <div className="pb-2 text-sm font-bold">NOW PLAYING</div>
 
                 {isQueueLoading ? (
-                  <div className="h-10 my-2">Loading queue...</div>
+                  <Loader message="Loading queue..." />
+                ) : !currentVideo ? (
+                  <EmptyMessage message="Nothing" />
                 ) : (
                   <SongList
                     items={currentVideo ? [currentVideo] : null}
-                    emptyMessage="Nothing"
                     OptionsElement={CurrentVideoListItemOptions}
                   />
                 )}
@@ -132,19 +124,18 @@ export default function Queue({ isActive }) {
                 <div className="pt-4 pb-2 text-sm font-bold">IN QUEUE</div>
 
                 {isQueueLoading ? (
-                  <div className="h-10 my-2">Loading queue...</div>
+                  <Loader message="Loading queue..." />
+                ) : !currentQueue.length ? (
+                  <EmptyMessage message="Nothing" />
                 ) : (
                   <SongList
                     items={currentQueue}
-                    emptyMessage="Nothing"
                     OptionsElement={QueueListItemOptions}
                   />
                 )}
               </>
             ) : (
-              <div className="absolute inset-0 place-self-center">
-                The queue is empty.
-              </div>
+              <EmptyMessage message="The queue is empty" centered={true} />
             )}
           </>
         )}

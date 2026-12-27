@@ -2,7 +2,7 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { QueryClientProvider } from "@tanstack/react-query";
 import "./index.css";
-import Index from "./components/Player";
+import Index from "./components/Player/Index.jsx";
 import { RuntimeConfigProvider } from "./util/RuntimeConfig";
 import queryClient from "./util/queryClient";
 

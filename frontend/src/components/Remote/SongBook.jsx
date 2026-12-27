@@ -1,4 +1,3 @@
-import { useState } from "react";
 import {
   MdOutlinePlaylistAdd,
   MdOutlinePlaylistAddCheck,
@@ -9,9 +8,10 @@ import { emitEvent } from "../../util/socket";
 import ErrorComponent from "./ErrorComponent";
 import useRuntimeConfig from "../../util/useRuntimeConfig";
 import SparkleButton from "./SparkleButton";
+import Loader from "./Loader";
+import EmptyMessage from "./EmptyMessage";
 
 function SongListItemOptions({ video }) {
-  const [isClicked, setIsClicked] = useState(false);
   const { noDownloads } = useRuntimeConfig();
 
   return (
@@ -21,21 +21,10 @@ function SongListItemOptions({ video }) {
           emitEvent(noDownloads ? "add-to-queue" : "request-add-to-queue", {
             video,
           });
-          setIsClicked(true);
         }}
-        children={
-          <MdOutlinePlaylistAdd
-            size={28}
-            onClick={() => {
-              emitEvent(noDownloads ? "add-to-queue" : "request-add-to-queue", {
-                video,
-              });
-              setIsClicked(true);
-            }}
-          />
-        }
+        children={<MdOutlinePlaylistAdd size={24} />}
         onClickChildren={
-          <MdOutlinePlaylistAddCheck className="w-10" size={28} color="green" />
+          <MdOutlinePlaylistAddCheck className="w-10" size={24} />
         }
       />
     </div>
@@ -79,57 +68,40 @@ export default function SongBook({ isActive }) {
 
   return (
     <div className={`flex flex-col ${isActive ? "" : "hidden"}`}>
-      <div className="flex gap-2">
-        <SearchForm {...{ setCurrentSearch }} />
-      </div>
+      <SearchForm {...{ setCurrentSearch }} />
 
-      {error && songs.length === 0 ? (
+      {error ? (
         <ErrorComponent className="mt-2" message={error.message} />
       ) : isLoading ? (
-        <div className="h-10 my-2" role="status">
-          Loading songs...
-        </div>
-      ) : (currentSearch !== "" && songs.length === 0) || songs.length ? (
-        <SongList
-          items={songs}
-          OptionsElement={SongListItemOptions}
-          emptyMessage="No results"
-        />
+        <Loader message={"Loading songs..."} centered={true} />
+      ) : currentSearch === "" && songs.length === 0 ? (
+        <EmptyMessage message="No songs in the library yet" centered={true} />
+      ) : songs.length === 0 ? (
+        <EmptyMessage message="No results" centered={true} />
       ) : (
-        <div className="absolute inset-0 place-self-center">
-          No songs in the library yet
-        </div>
+        <>
+          <SongList items={songs} OptionsElement={SongListItemOptions} />
+
+          <div className="mx-2 mt-2 mb-14">
+            {!isLoading && hasNextPage && !isLoadingMore && (
+              <button
+                className="w-full p-2 mb-2 border rounded-lg border-white/80 bg-black/60"
+                type="button"
+                onClick={loadMoreHandler}
+                disabled={isLoadingMore}
+              >
+                Load more
+              </button>
+            )}
+
+            {isLoadingMore && <Loader message={"Loading more"} />}
+
+            {error && (
+              <ErrorComponent className="mt-2" message={error.message} />
+            )}
+          </div>
+        </>
       )}
-
-      <div className="mx-2 mt-2 mb-16">
-        <div className="flex flex-col gap-2">
-          <div className="flex items-center justify-center space-x-2">
-            <div className="w-3 h-3 bg-white rounded-full animate-pulse [animation-duration:800ms]"></div>
-            <div className="h-3 w-3 rounded-full bg-white animate-pulse [animation-delay:150ms] [animation-duration:800ms]"></div>
-            <div className="h-3 w-3 rounded-full bg-white animate-pulse [animation-delay:300ms] [animation-duration:800ms]"></div>
-          </div>
-          <p className="text-center">Loading songs...</p>
-        </div>
-
-        {!isLoading && hasNextPage && !isLoadingMore && (
-          <button
-            className="w-full p-2 border rounded-lg border-white/80 bg-black/60"
-            type="button"
-            onClick={loadMoreHandler}
-          >
-            Load more
-          </button>
-        )}
-
-        {isLoadingMore && (
-          <div className="h-10 my-2" role="status">
-            Loading more...
-          </div>
-        )}
-        {error && songs.length > 0 && (
-          <ErrorComponent className="mt-2" message={error.message} />
-        )}
-      </div>
     </div>
   );
 }

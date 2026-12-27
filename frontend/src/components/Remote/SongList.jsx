@@ -1,12 +1,7 @@
 import SongListItem from "./SongListItem";
 
-export default function SongList({
-  items,
-  OptionsElement,
-  emptyMessage = "No items",
-}) {
-  if (!items || (items && items.length === 0))
-    return <div className="italic">{emptyMessage}</div>;
+export default function SongList({ items, OptionsElement }) {
+  if (!items || !items.length) return;
 
   return (
     <ul className="flex flex-col p-1 overflow-x-hidden divide-y divide-white/80 bg-black/50">

@@ -13,6 +13,8 @@ import useRemoteDownloads from "../../hooks/useRemoteDownloads";
 import useRuntimeConfig from "../../util/useRuntimeConfig";
 import { emitEvent } from "../../util/socket";
 import SparkleButton from "./SparkleButton";
+import EmptyMessage from "./EmptyMessage";
+import Loader from "./Loader";
 
 function SearchListItemOptions({ video }) {
   const { download, downloadError, latestDownloadedId, latestFailedId } =
@@ -41,44 +43,38 @@ function SearchListItemOptions({ video }) {
   };
 
   return (
-    <div className="flex items-center justify-end grow">
+    <div className="flex items-center justify-end gap-1 grow">
       {downloadError && (
         <ErrorComponent className="mt-2" message={downloadError} />
       )}
       {video.isDownloaded && isClicked ? (
-        <div className="flex items-center justify-center size-12">
-          <MdOutlinePlaylistAddCheck size={30} color="green" />
+        <div className="flex items-center justify-center size-8">
+          <MdOutlinePlaylistAddCheck size={24} />
         </div>
       ) : latestDownloadedId === video.id && isClicked ? (
-        <div className="flex items-center justify-center size-12">
-          <MdDownloadDone size={30} color="green" />
+        <div className="flex items-center justify-center size-8">
+          <MdDownloadDone size={24} />
         </div>
       ) : isClicked ? (
-        <div className="flex items-center justify-center size-12">
-          <MdOutlineDownloading size={30} color="orange" />
+        <div className="flex items-center justify-center size-8">
+          <MdOutlineDownloading size={24} color="orange" />
         </div>
       ) : (
         <>
-          <button
-            type="button"
-            className="flex items-center justify-center size-12"
+          <SparkleButton
             onClick={() => {
               handleClick(true);
             }}
-          >
-            <MdOutlinePlaylistAdd size={30} />
-          </button>
+            children={<MdOutlinePlaylistAdd size={24} />}
+          />
 
           {!video.isDownloaded && (
-            <button
-              type="button"
-              className="flex items-center justify-center size-12"
+            <SparkleButton
               onClick={() => {
                 handleClick();
               }}
-            >
-              <MdDownload size={30} />
-            </button>
+              children={<MdDownload size={24} />}
+            />
           )}
         </>
       )}
@@ -99,7 +95,7 @@ function SearchListingItemNoDownloadOptions({ video }) {
             },
           });
         }}
-        children={<MdOutlinePlaylistAdd size={30} />}
+        children={<MdOutlinePlaylistAdd size={24} />}
       />
     </div>
   );
@@ -122,7 +118,7 @@ function SearchForm({ setSearchTerm, searchInputRef }) {
       <input
         name="search"
         ref={searchInputRef}
-        className="w-full p-2 text-black bg-white outline-none rounded-2xl"
+        className="w-full p-2 text-black bg-white rounded-lg outline-none"
         type="search"
         placeholder="Search title, artist or channel name..."
       />
@@ -138,22 +134,22 @@ function RecommendedChannels({ onClick, input }) {
 
   return (
     recommendedChannels.length > 0 && (
-      <div>
-        <p className="mb-4 font-bold text-center text-lg/loose">
-          Recommended Channels 🎤
-        </p>
-        <div className="grid grid-cols-2 gap-3">
+      <div className="mt-2">
+        <div className="pb-2 text-sm font-bold text-center">
+          RECOMMENDED CHANNELS
+        </div>
+        <div className="grid grid-cols-2 gap-1 px-1">
           {recommendedChannels.map((channel) => (
             <button
               key={channel}
               type="button"
-              className="p-2 truncate border-b rounded-2xl bg-black/60 border-white/50"
+              className="p-2 text-left truncate border-b rounded-lg bg-black/50 border-white/80"
               onClick={() => {
                 onClick(channel);
                 input.value = channel;
               }}
             >
-              {channel}
+              🎤 {channel}
             </button>
           ))}
         </div>
@@ -194,39 +190,38 @@ export default function Search({ isActive }) {
   }, [searchTerm]);
 
   return (
-    <div className={`px-2 mb-27 ${isActive ? "" : "hidden"}`}>
-      <SearchForm searchInputRef={searchInputRef} {...{ setSearchTerm }} />
-      <div className="mt-2">
-        {searchTerm === "" ? (
-          <div>
-            <RecommendedChannels
-              onClick={setSearchTerm}
-              input={searchInputRef.current}
-            />
-          </div>
-        ) : items.length === 0 && error ? (
-          <ErrorComponent className="mt-2" message={error} />
-        ) : items.length === 0 && !isLoadingMore && !isLoadingSearch ? (
-          <div className="pb-2 text-sm font-bold text-center">NO RESULTS</div>
-        ) : isLoadingSearch ? (
-          <div className="h-10 my-2">Loading results...</div>
-        ) : (
-          <>
-            <SongList
-              items={items.filter(
-                (obj, index, self) =>
-                  index === self.findIndex((o) => o.id === obj.id),
-              )}
-              OptionsElement={
-                noDownloads
-                  ? SearchListingItemNoDownloadOptions
-                  : SearchListItemOptions
-              }
-            />
+    <div className={`flex flex-col ${isActive ? "" : "hidden"}`}>
+      <SearchForm {...{ setSearchTerm, searchInputRef }} />
 
+      {searchTerm === "" ? (
+        <RecommendedChannels
+          onClick={setSearchTerm}
+          input={searchInputRef.current}
+        />
+      ) : error ? (
+        <ErrorComponent className="mt-2" message={error} />
+      ) : isLoadingSearch ? (
+        <Loader message={"Loading results..."} centered={true} />
+      ) : items.length === 0 ? (
+        <EmptyMessage message="No search results" centered={true} />
+      ) : (
+        <>
+          <SongList
+            items={items.filter(
+              (obj, index, self) =>
+                index === self.findIndex((o) => o.id === obj.id),
+            )}
+            OptionsElement={
+              noDownloads
+                ? SearchListingItemNoDownloadOptions
+                : SearchListItemOptions
+            }
+          />
+
+          <div className="mx-2 mt-2 mb-14">
             {hasNextPage && !isLoadingMore && (
               <button
-                className="w-full p-2 my-2 bg-black/60 rounded-2xl"
+                className="w-full p-2 mb-2 border rounded-lg border-white/80 bg-black/60"
                 type="button"
                 onClick={loadMoreHandler}
                 disabled={isLoadingMore}
@@ -235,12 +230,12 @@ export default function Search({ isActive }) {
               </button>
             )}
 
-            {isLoadingMore && <div className="h-10 my-2">Loading more...</div>}
+            {isLoadingMore && <Loader message={"Loading more"} />}
 
             {error && <ErrorComponent className="mt-2" message={error} />}
-          </>
-        )}
-      </div>
+          </div>
+        </>
+      )}
     </div>
   );
 }

@@ -56,10 +56,8 @@ export default function SparkleButton({
     <button
       onClick={handleClick}
       className={cn(
-        "relative flex items-center justify-center size-12 border border-white rounded-lg transform-all text-white duration-100 ease-in-out",
-        {
-          "bg-white text-black": isClicked,
-        },
+        "relative flex items-center justify-center size-8 bg-red-600 rounded-lg transform-all text-white duration-100 ease-in-out",
+        { "bg-green-600": isClicked },
       )}
     >
       {isClicked && onClickChildren ? onClickChildren : children}
