@@ -1,5 +1,5 @@
 import YouTube from "react-youtube";
-import useRuntimeConfig from "../util/useRuntimeConfig";
+import useRuntimeConfig from "../../util/useRuntimeConfig";
 
 function YTPlayer({
   videoPlayerRef,
@@ -60,7 +60,7 @@ function YTPlayer({
   );
 }
 
-export default function PlayerFrame({
+export default function Frame({
   currentVideo,
   videoPlayerRef,
   setIsShowingScore,

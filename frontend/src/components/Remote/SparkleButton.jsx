@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { cn } from "../util/util";
+import { cn } from "../../util/util";
 
 const COLORS = ["#FFD700", "#FF6B6B", "#4ECDC4", "#A78BFA", "#F472B6"];
 

@@ -3,11 +3,11 @@ import {
   MdOutlinePlaylistAdd,
   MdOutlinePlaylistAddCheck,
 } from "react-icons/md";
-import useRemoteSongBook from "../hooks/useRemoteSongBook";
+import useRemoteSongBook from "../../hooks/useRemoteSongBook";
 import SongList from "./SongList";
-import { emitEvent } from "../util/socket";
+import { emitEvent } from "../../util/socket";
 import ErrorComponent from "./ErrorComponent";
-import useRuntimeConfig from "../util/useRuntimeConfig";
+import useRuntimeConfig from "../../util/useRuntimeConfig";
 import SparkleButton from "./SparkleButton";
 
 function SongListItemOptions({ video }) {
@@ -65,7 +65,7 @@ function SearchForm({ setCurrentSearch }) {
   );
 }
 
-export default function RemoteSongBook({ isActive }) {
+export default function SongBook({ isActive }) {
   const {
     songs,
     currentSearch,
@@ -102,7 +102,7 @@ export default function RemoteSongBook({ isActive }) {
       )}
 
       <div className="mx-2 mt-2 mb-16">
-        <div class="flex flex-col gap-2">
+        <div className="flex flex-col gap-2">
           <div className="flex items-center justify-center space-x-2">
             <div className="w-3 h-3 bg-white rounded-full animate-pulse [animation-duration:800ms]"></div>
             <div className="h-3 w-3 rounded-full bg-white animate-pulse [animation-delay:150ms] [animation-duration:800ms]"></div>

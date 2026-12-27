@@ -1,6 +1,6 @@
-import { getYTErrorMessage } from "./PlayerError";
+import { getYTErrorMessage } from "../Player/Error";
 
-export default function RemoteError({ video, onSkip, onPlayInYT, errorCode }) {
+export default function Error({ video, onSkip, onPlayInYT, errorCode }) {
   return (
     <div className="absolute inset-0 place-self-center p-2 flex flex-col text-center items-center justify-center w-full text-md bg-red-950 flex-1 h-full">
       <h2 className="my-4 text-3xl font-bold">Uh oh!</h2>

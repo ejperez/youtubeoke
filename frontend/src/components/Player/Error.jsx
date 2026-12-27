@@ -13,7 +13,7 @@ export function getYTErrorMessage(errorCode) {
   );
 }
 
-export default function PlayerError({ video, onSkip, onWatchInYT, errorCode }) {
+export default function Error({ video, onSkip, onWatchInYT, errorCode }) {
   return (
     <div className="relative flex flex-col items-center justify-center w-full text-2xl bg-red-950 flex-1 text-center">
       <h2 className="my-4 text-4xl font-bold">Uh oh!</h2>

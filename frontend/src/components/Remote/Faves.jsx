@@ -1,16 +1,16 @@
 import SongList from "./SongList";
-import { RemoteContext } from "./Remote";
+import { RemoteContext } from "./Index";
 import { useContext } from "react";
 import { MdOutlinePlaylistAdd } from "react-icons/md";
 import { FaHeartBroken } from "react-icons/fa";
-import { emitEvent } from "../util/socket";
+import { emitEvent } from "../../util/socket";
 import SparkleButton from "./SparkleButton";
 
 function QueueListItemOptions({ video }) {
   const { removeFromFaves } = useContext(RemoteContext);
 
   return (
-    <div className="flex justify-end items-center grow">
+    <div className="flex items-center justify-end grow">
       <SparkleButton
         onClick={() => {
           emitEvent("add-to-queue", { video });
@@ -33,7 +33,7 @@ function QueueListItemOptions({ video }) {
   );
 }
 
-export default function RemoteFaves({ isActive }) {
+export default function Faves({ isActive }) {
   const { faves } = useContext(RemoteContext);
 
   return (

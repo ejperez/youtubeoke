@@ -31,7 +31,7 @@ function getTwoDigitString(min = 0, max = 99) {
 
 const audio = new Audio("/score.mp3");
 
-export default function PlayerScore({ callback }) {
+export default function Score({ callback }) {
   const [score, setScore] = useState(0);
   const [message, setMessage] = useState("");
   const result = getKaraokeResult();

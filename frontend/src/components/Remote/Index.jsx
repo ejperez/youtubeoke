@@ -1,18 +1,18 @@
 import { useEffect, useState } from "react";
-import useRemoteView from "../hooks/useRemoteView";
-import RemoteNav from "./RemoteNav";
-import RemoteSearch from "./RemoteSearch";
-import RemoteSongBook from "./RemoteSongBook";
-import RemoteQueue from "./RemoteQueue";
-import RemoteFaves from "./RemoteFaves";
-import RemoteQR from "./RemoteQR";
-import { joinRoom } from "../util/socket";
-import useRemoteFaves from "../hooks/useRemoteFaves";
+import useRemoteView from "../../hooks/useRemoteView";
+import Nav from "./Nav";
+import Search from "./Search";
+import SongBook from "./SongBook";
+import Queue from "./Queue";
+import Faves from "./Faves";
+import QR from "./QR";
+import { joinRoom } from "../../util/socket";
+import useRemoteFaves from "../../hooks/useRemoteFaves";
 import { createContext } from "react";
 
 export const RemoteContext = createContext(null);
 
-export default function Remote() {
+export default function Index() {
   const { currentView, setCurrentView, views } = useRemoteView();
   const roomId = new URLSearchParams(window.location.search).get("room");
   const [joinResult, setJoinResult] = useState(null);
@@ -73,14 +73,14 @@ export default function Remote() {
       value={{ faves, addFave, isInFaves, removeFromFaves }}
     >
       <div className="mb-13">
-        <RemoteSongBook isActive={currentView === "Songs"} />
-        <RemoteSearch isActive={currentView === "Search"} />
-        <RemoteQueue isActive={currentView === "Queue"} />
-        <RemoteFaves isActive={currentView === "Faves"} />
-        <RemoteQR isActive={currentView === "QR"} />
+        <SongBook isActive={currentView === "Songs"} />
+        <Search isActive={currentView === "Search"} />
+        <Queue isActive={currentView === "Queue"} />
+        <Faves isActive={currentView === "Faves"} />
+        <QR isActive={currentView === "QR"} />
       </div>
       <footer>
-        <RemoteNav
+        <Nav
           {...{
             currentView,
             setCurrentView,

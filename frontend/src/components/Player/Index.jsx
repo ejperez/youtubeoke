@@ -1,12 +1,12 @@
-import PlayerHome from "./PlayerHome";
-import PlayerStatusBar from "./PlayerStatusBar";
-import usePlayer from "../hooks/usePlayer";
-import PlayerScore from "./PlayerScore";
-import PlayerFrame from "./PlayerFrame";
-import PlayerError from "./PlayerError";
+import Home from "./Home";
+import StatusBar from "./StatusBar";
+import usePlayer from "../../hooks/usePlayer";
+import Score from "./Score";
+import Frame from "./Frame";
+import Error from "./Error";
 import { useState } from "react";
 
-export default function Player() {
+export default function Index() {
   const [roomId] = useState(() => {
     const storedRoomId = localStorage.getItem("room_id");
 
@@ -41,17 +41,17 @@ export default function Player() {
   return (
     <div className="flex flex-col h-screen">
       {isShowingScore ? (
-        <PlayerScore callback={playNextInQueue} />
+        <Score callback={playNextInQueue} />
       ) : currentVideo ? (
         <>
-          <PlayerStatusBar
+          <StatusBar
             currentVideo={currentVideo}
             queue={queue}
             remoteLink={remoteUrl}
           />
 
           {errorCode !== null ? (
-            <PlayerError
+            <Error
               video={currentVideo}
               onSkip={handleSkip}
               onWatchInYT={handleWatchInYT}
@@ -59,7 +59,7 @@ export default function Player() {
             />
           ) : (
             <div className="flex-1 overflow-hidden">
-              <PlayerFrame
+              <Frame
                 {...{
                   currentVideo,
                   videoPlayerRef,
@@ -72,7 +72,7 @@ export default function Player() {
           )}
         </>
       ) : (
-        <PlayerHome playerID={roomId} remoteLink={remoteLink} />
+        <Home playerID={roomId} remoteLink={remoteLink} />
       )}
     </div>
   );

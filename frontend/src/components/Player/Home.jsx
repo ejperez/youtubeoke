@@ -1,6 +1,6 @@
 import { QRCode } from "react-qr-code";
 
-export default function PlayerHome({ playerID, remoteLink }) {
+export default function Home({ playerID, remoteLink }) {
   return (
     <div className="flex flex-col h-full w-full justify-center">
       <div className="flex flex-col md:flex-row justify-center items-center gap-8 z-2 text-center md:text-left">

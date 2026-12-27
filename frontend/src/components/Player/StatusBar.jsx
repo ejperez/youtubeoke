@@ -1,7 +1,7 @@
 import { QRCode } from "react-qr-code";
 import { useState } from "react";
 
-export default function PlayerStatusBar({ currentVideo, queue, remoteLink }) {
+export default function StatusBar({ currentVideo, queue, remoteLink }) {
   const [isQRShown, setIsQRShown] = useState(false);
   return (
     <div className="flex z-50 gap-1 justify-between p-1 w-full text-sm bg-black items-center font-heading shrink-0">

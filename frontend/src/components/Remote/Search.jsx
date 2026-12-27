@@ -6,12 +6,12 @@ import {
   MdOutlineDownloading,
   MdOutlinePlaylistAddCheck,
 } from "react-icons/md";
-import useRemoteSearch from "../hooks/useRemoteSearch";
+import useRemoteSearch from "../../hooks/useRemoteSearch";
 import ErrorComponent from "./ErrorComponent";
 import SongList from "./SongList";
-import useRemoteDownloads from "../hooks/useRemoteDownloads";
-import useRuntimeConfig from "../util/useRuntimeConfig";
-import { emitEvent } from "../util/socket";
+import useRemoteDownloads from "../../hooks/useRemoteDownloads";
+import useRuntimeConfig from "../../util/useRuntimeConfig";
+import { emitEvent } from "../../util/socket";
 import SparkleButton from "./SparkleButton";
 
 function SearchListItemOptions({ video }) {
@@ -162,7 +162,7 @@ function RecommendedChannels({ onClick, input }) {
   );
 }
 
-export default function RemoteSearch({ isActive }) {
+export default function Search({ isActive }) {
   const { noDownloads } = useRuntimeConfig();
   const searchInputRef = useRef(null);
   const {

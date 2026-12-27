@@ -1,6 +1,6 @@
 import SongList from "./SongList";
-import useRemoteQueue from "../hooks/useRemoteQueue";
-import { emitEvent } from "../util/socket";
+import useRemoteQueue from "../../hooks/useRemoteQueue";
+import { emitEvent } from "../../util/socket";
 import {
   MdOutlinePlaylistRemove,
   MdOutlinePlayArrow,
@@ -9,8 +9,8 @@ import {
 } from "react-icons/md";
 import { FaHeart } from "react-icons/fa";
 import { createContext, useContext } from "react";
-import { RemoteContext } from "./Remote";
-import RemoteError from "./RemoteError";
+import { RemoteContext } from "./Index";
+import Error from "./Error";
 import SparkleButton from "./SparkleButton";
 
 const QueueContext = createContext(null);
@@ -92,7 +92,7 @@ function CurrentVideoListItemOptions({ video }) {
   );
 }
 
-export default function RemoteQueue({ isActive }) {
+export default function Queue({ isActive }) {
   const {
     currentQueue,
     currentVideo,
@@ -107,7 +107,7 @@ export default function RemoteQueue({ isActive }) {
     <QueueContext.Provider value={{ playerIsPlaying }}>
       <div className={`px-2 text-center ${isActive ? "" : "hidden"}`}>
         {errorCode !== null ? (
-          <RemoteError
+          <Error
             onSkip={handleSkip}
             video={currentVideo}
             onPlayInYT={handlePlayInYT}
